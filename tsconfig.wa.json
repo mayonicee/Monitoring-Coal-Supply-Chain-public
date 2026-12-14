@@ -1,0 +1,10 @@
+{
+  "//": "Cek tipe untuk kode Node (server/, shared/, api/wa-*.ts, scripts/, tests/). Dashboard browser dicek tsconfig.json.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["shared", "server", "api/wa-webhook.ts", "api/wa-cron.ts", "scripts", "tests"]
+}

@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Monitoring Coal Supply Chain 2026</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<script src="./assets/51cab10c3f6e5cc578b8bab1eff2e5ae.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F4F3EF;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#17202A}
+a{color:#1D5FA8}a:hover{color:#123F72}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; padding: 40px clamp(20px, 3.4vw, 64px) 48px; display: flex; flex-direction: column; gap: 26px; background: #F4F3EF; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #17202A; font-variant-numeric: tabular-nums">
+
+<header style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #5B6470">PT Berau Coal · Business Intelligence &amp; Production Control</div>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-size: 38px; font-weight: 800; letter-spacing: -0.01em">Monitoring Coal Supply Chain 2026</h1>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 13px; color: #5B6470">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #E7F4EE; color: #0F5A43; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: #0F7C5A"></span>Terakhir update: {{updated}}</div>
+<button onClick="{{onRefresh}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: none; border-radius: 10px; background: #17202A; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #FFFFFF; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
+<span>{{refreshLabel}}</span>
+</button>
+</div>
+<div style="font-weight: 600; color: #17202A">Skenario 0 · {{fileName}} · {{syncedAt}}</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span>Aktual s.d. {{asOf}} · Plan R3MMP {{period}}</span>
+<label style="position: relative; display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #1D5FA8; font-size: 12px; font-weight: 600; cursor: pointer">Muat dari file…<input type="file" accept=".xlsx,.xlsm" aria-label="Muat dari file Excel" onChange="{{onFile}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label>
+</div>
+<sc-if value="{{hasStatus}}" hint-placeholder-val="{{ false }}">
+<div style="font-weight: 600; color: {{statusColor}}">{{status}}</div>
+</sc-if>
+</div>
+</div>
+<nav style="display: flex; gap: 8px; padding: 6px; background: #E9E7E0; border-radius: 12px; align-self: flex-start">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button onClick="{{t.pick}}" style="min-height: 44px; padding: 0 22px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</nav>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Executive Summary · {{v.name}}</h2>
+<span style="font-size: 13px; color: #5B6470">{{v.scope}}</span>
+</div>
+<sc-for list="{{v.kpis}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 10px; border-left: 4px solid {{g.accent}}; padding-left: 10px">
+<span style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 700; color: #17202A">{{g.title}}</span>
+<span style="font-size: 12px; color: #5B6470">{{g.sub}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{g.cards}}" as="k" hint-placeholder-count="3">
+<div style="grid-column: span {{k.span}}; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 132px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 10px; height: 10px; border-radius: 3px; background: {{k.dot}}"></span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #3B4450">{{k.label}}</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 6px">
+<span style="font-family: Archivo, sans-serif; font-size: 30px; font-weight: 800; line-height: 1.05; color: {{k.color}}">{{k.value}}</span>
+<span style="font-size: 14px; font-weight: 600; color: #5B6470">{{k.unit}}</span>
+</div>
+<div style="font-size: 12px; line-height: 1.45; color: #3B4450">{{k.sub}}</div>
+<sc-if value="{{k.hasRate}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 12px; line-height: 1.45; font-weight: 600; color: #17202A; background: #F4F3EF; border-radius: 6px; padding: 5px 8px">{{k.rate}}</div>
+</sc-if>
+<div style="font-size: 12px; line-height: 1.45; color: #5B6470">{{k.sub2}}</div>
+<sc-if value="{{k.hasSub3}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 12px; line-height: 1.45; color: #5B6470">{{k.sub3}}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1D5FA8">Remarks Operasional · {{v.name}}</div>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800; line-height: 1.25">Isu operasional (input dari sheet “remarks”)</h2>
+</div>
+<span style="font-size: 13px; font-weight: 600; color: #5B6470">{{v.opsCount}}</span>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 980px; display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 96px 44px minmax(0, 2.4fr) 120px 130px minmax(0, 2fr); gap: 12px; padding: 10px 12px 10px 16px; background: #17202A; color: #FFFFFF; border-radius: 8px 8px 0 0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">
+<span>Site</span><span>No</span><span>Aktivitas / Issue</span><span>DIC</span><span>Status</span><span>Remarks</span>
+</div>
+<sc-for list="{{v.ops}}" as="r" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 96px 44px minmax(0, 2.4fr) 120px 130px minmax(0, 2fr); gap: 12px; align-items: center; padding: 10px 12px; border-left: 4px solid {{r.sevColor}}; border-bottom: 1px solid #EEECE6; font-size: 13px; line-height: 1.45">
+<span style="font-weight: 700">{{r.site}}</span>
+<span style="color: #5B6470">{{r.no}}</span>
+<span>{{r.activity}}</span>
+<span style="justify-self: start; padding: 3px 10px; border-radius: 999px; border: 1.5px solid {{r.dicColor}}; color: {{r.dicColor}}; font-size: 12px; font-weight: 700">{{r.dic}}</span>
+<span style="justify-self: start; padding: 4px 10px; border-radius: 999px; background: {{r.stBg}}; color: {{r.stFg}}; font-size: 12px; font-weight: 700">{{r.status}}</span>
+<span style="color: #3B4450">{{r.remarks}}</span>
+</div>
+</sc-for>
+<sc-if value="{{v.noOps}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px; font-size: 13px; color: #0F5A43; background: #E7F4EE">Belum ada isu operasional untuk site ini di sheet “remarks”.</div>
+</sc-if>
+</div>
+</div>
+<div style="font-size: 12px; color: #5B6470; line-height: 1.5">Sumber: sheet “remarks” di file Excel — Site, No, Aktivitas/Issue, DIC, Status dan Remarks tampil apa adanya. Tambah atau ubah baris di sheet tersebut; ikut masuk saat sinkron berikutnya.</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6B2C91">AI Insight · {{v.name}}</div>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800; line-height: 1.25">Perlu penyesuaian coal getting dan barging untuk memastikan stock di CPP aman</h2>
+</div>
+<span style="font-size: 13px; font-weight: 600; color: #5B6470">{{v.aiCount}}</span>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 980px; display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 96px 44px minmax(0, 2.4fr) 120px 130px minmax(0, 2fr); gap: 12px; padding: 10px 12px 10px 16px; background: #17202A; color: #FFFFFF; border-radius: 8px 8px 0 0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">
+<span>Site</span><span>No</span><span>Aktivitas / Issue</span><span>DIC</span><span>Status</span><span>Remarks</span>
+</div>
+<sc-for list="{{v.ai}}" as="r" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 96px 44px minmax(0, 2.4fr) 120px 130px minmax(0, 2fr); gap: 12px; align-items: center; padding: 10px 12px; border-left: 4px solid {{r.sevColor}}; border-bottom: 1px solid #EEECE6; font-size: 13px; line-height: 1.45">
+<span style="font-weight: 700">{{r.site}}</span>
+<span style="color: #5B6470">{{r.no}}</span>
+<span>{{r.activity}}</span>
+<span style="justify-self: start; padding: 3px 10px; border-radius: 999px; border: 1.5px solid {{r.dicColor}}; color: {{r.dicColor}}; font-size: 12px; font-weight: 700">{{r.dic}}</span>
+<span style="justify-self: start; padding: 4px 10px; border-radius: 999px; background: {{r.stBg}}; color: {{r.stFg}}; font-size: 12px; font-weight: 700">{{r.status}}</span>
+<span style="color: #3B4450">{{r.remarks}}</span>
+</div>
+</sc-for>
+<sc-if value="{{v.noAi}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px; font-size: 13px; color: #0F5A43; background: #E7F4EE">Tidak ada isu — coal getting, barging dan stock dalam batas aman.</div>
+</sc-if>
+</div>
+</div>
+<div style="font-size: 12px; color: #5B6470; line-height: 1.5">Dibuat otomatis dari simulasi harian (Plan R3MMP). Garis merah = kritis, oranye = perhatian. DIC: Operation · PQSC (barging) · Planning. Status awal “On Progress”.</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 20px; font-weight: 700">Penjabaran Produksi · {{v.name}}</h2>
+<div style="font-size: 13px; color: #5B6470">ton · Aktual per bulan s.d. {{asOf}} 2026, lalu Plan R3MMP harian dengan subtotal per bulan</div>
+</div>
+<div style="max-height: 560px; overflow: auto; border: 1px solid #E3E1DA; border-radius: 10px">
+<div style="min-width: 1180px">
+<div style="position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: {{v.prodGrid}}; gap: 10px; padding: 10px 14px; background: #FFFFFF; border-bottom: 2px solid #17202A; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #3B4450">
+<span>Periode</span>
+<sc-for list="{{v.prodHead}}" as="h" hint-placeholder-count="5">
+<span style="text-align: right">{{h.label}}</span>
+</sc-for>
+</div>
+<sc-for list="{{v.prod}}" as="p" hint-placeholder-count="12">
+<div style="display: grid; grid-template-columns: {{v.prodGrid}}; gap: 10px; padding: 6px 14px; background: {{p.bg}}; color: {{p.fg}}; font-weight: {{p.w}}; border-bottom: 1px solid #EEECE6; font-size: 13px">
+<span>{{p.label}}</span>
+<sc-for list="{{p.cells}}" as="c" hint-placeholder-count="5">
+<span style="text-align: right; color: {{c.c}}">{{c.v}}</span>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="font-size: 12px; color: #5B6470; line-height: 1.5">{{v.prodNote}} Stock merah = negatif atau melebihi kapasitas. Aktual bulanan coal getting &amp; barging dari sheet Plan; PTR dan stock aktual hanya tersedia sebagai total YTD. Coal getting &amp; barging ikut merah saat stock CPP di baris itu merah.</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 20px; font-weight: 700">Penjabaran Adjusted Barging · {{v.name}}</h2>
+<div style="font-size: 13px; color: #5B6470">ton · Plan R3MMP {{period}} · barging harian dibatasi = stock CPP kemarin (min. 0) + coal masuk CPP hari itu</div>
+</div>
+<div style="overflow-x: auto; border: 1px solid #E3E1DA; border-radius: 10px">
+<div style="min-width: 1040px">
+<div style="display: grid; grid-template-columns: 220px repeat(7, minmax(0, 1fr)); gap: 10px; padding: 10px 14px; background: #FFFFFF; border-bottom: 2px solid #17202A; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #3B4450">
+<span>Periode / Site</span>
+<sc-for list="{{v.adjHead}}" as="h" hint-placeholder-count="7">
+<span style="text-align: right">{{h.label}}</span>
+</sc-for>
+</div>
+<sc-for list="{{v.adjRows}}" as="p" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 220px repeat(7, minmax(0, 1fr)); gap: 10px; padding: 7px 14px; background: {{p.bg}}; color: {{p.fg}}; font-weight: {{p.w}}; border-bottom: 1px solid #EEECE6; font-size: 13px">
+<span>{{p.label}}</span>
+<sc-for list="{{p.cells}}" as="c" hint-placeholder-count="7">
+<span style="text-align: right; color: {{c.c}}">{{c.v}}</span>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="font-size: 12px; color: #5B6470; line-height: 1.5">Koreksi = adjusted barging − plan barging (negatif = barging tidak bisa dipenuhi karena coal di CPP tidak cukup). Stock CPP akhir (adjusted) = stock awal + coal masuk − adjusted barging; tidak pernah negatif selama ada barging yang dipotong. Koreksi per site sama dengan titik stock CPP terendah pada simulasi plan.</div>
+</section>
+
+<section style="display: grid; grid-template-columns: {{v.stockGrid}}; gap: 24px">
+<sc-for list="{{v.stocks}}" as="s" hint-placeholder-count="2">
+<div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 17px; font-weight: 700">{{s.title}}</h3>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #3B4450">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; border-top: 3px solid {{s.color}}"></span>Stock</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; border-top: 2px dashed #17202A"></span>Kapasitas</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #F4B9B2"></span>Over / negatif</span>
+</div>
+</div>
+<div style="display: flex; gap: 10px">
+<div style="position: relative; width: 58px; height: 190px; flex-shrink: 0">
+<sc-for list="{{s.yTicks}}" as="t" hint-placeholder-count="4">
+<div style="position: absolute; right: 0; top: {{t.top}}px; font-size: 11px; color: #5B6470">{{t.label}}</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; min-width: 0">
+<svg width="100%" height="190" viewBox="0 0 524 190" preserveAspectRatio="none" style="display: block; overflow: visible">
+<path d="{{s.grid}}" style="vector-effect: non-scaling-stroke; stroke: #ECEAE4; stroke-width: 1; fill: none"></path>
+<path d="{{s.area}}" style="fill: {{s.color}}; opacity: 0.12"></path>
+<path d="{{s.over}}" style="fill: #E5483A; opacity: 0.35"></path>
+<path d="{{s.neg}}" style="fill: #E5483A; opacity: 0.35"></path>
+<path d="{{s.capLine}}" style="vector-effect: non-scaling-stroke; stroke: #17202A; stroke-width: 1.6; stroke-dasharray: 7 5; fill: none"></path>
+<path d="{{s.line}}" style="vector-effect: non-scaling-stroke; stroke: {{s.color}}; stroke-width: 2.4; fill: none; stroke-linejoin: round"></path>
+<line x1="0" y1="{{s.zeroY}}" x2="524" y2="{{s.zeroY}}" style="vector-effect: non-scaling-stroke; stroke: #17202A; stroke-width: 1"></line>
+</svg>
+<div style="position: relative; width: 100%; height: 16px">
+<sc-for list="{{s.xTicks}}" as="t" hint-placeholder-count="5">
+<div style="position: absolute; left: {{t.left}}%; top: 0; transform: translateX(-50%); font-size: 11px; color: #5B6470; white-space: nowrap">{{t.label}}</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #EEECE6">
+<sc-for list="{{s.remarks}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; line-height: 1.45">
+<span style="flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: {{r.fg}}">{{r.tag}}</span>
+<span style="color: #3B4450">{{r.text}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<footer style="font-size: 12px; color: #5B6470; line-height: 1.55">Sumber: {{fileName}} — sheet Skenario 0 &amp; Plan (R3MMP). Data disinkronkan otomatis tiap 15 menit (menit :03, :18, :33, :48) dari file di Shared Drive (Simulasi Stock/2026); tombol Refresh data memuat versi sinkron terbaru, sedangkan Muat dari file… menghitung ulang dari file yang Anda pilih (hanya di browser Anda). Adjusted barging: bila coal getting + stock CPP &lt; coal barging, barging dibatasi = coal getting + stock CPP (dihitung harian, stock CPP tidak boleh negatif); selain itu = coal barging. {{sobText}} CPP BMO 1&amp;2 termasuk stockpile Suaran. GMO &amp; BMO3 memakai skema PTC (tanpa Pit ROM aktif). YTD barging memakai baris Barging cumulative. Batas peringatan cover stock CPP: &lt; 5 hari barging.</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"floatingStock":{"editor":"int","default":132000,"min":0,"step":1000,"unit":"t","section":"Data"},"$preview":{"width":1440,"height":2560}}'>
+const SITES = ['LMO', 'BMO', 'SMO', 'GMO', 'BMO3'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const MONL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const DAY = 864e5;
+const LV = {
+  crit: { tag: 'KRITIS', fg: '#B42318', bg: '#FDECEA' },
+  warn: { tag: 'PERHATIAN', fg: '#9A5B00', bg: '#FFF4E0' },
+  info: { tag: 'INFO', fg: '#1D5FA8', bg: '#EAF1FA' },
+  ok: { tag: 'AMAN', fg: '#0F7C5A', bg: '#E7F4EE' }
+};
+const RED = '#B42318', INK = '#17202A';
+
+// ---- Data tersinkron dari file Excel (diperbarui otomatis oleh tugas terjadwal; jangan edit manual) ----
+const SYNCED = /*SYNC-START*/{"schema":1,"file":"Simulasi supply chain harian 2026.xlsx","mtimeMs":1792934331265,"updated":"Minggu, 25 Okt 2026 \u00b7 21:18 WITA","syncedAt":"Minggu, 25 Okt 2026 \u00b7 21:19 WITA","dates":["2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-03","2026-10-04","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-10","2026-10-11","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-17","2026-10-18","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-24","2026-10-25","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-10-31","2026-11-01","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"],"sites":{"LMO":{"cg":[5034.35,3729.63,6902.65,7002.9,7354.7,6115.878,6555.032,3227.893,3585.835,3298.614,1886.0,3950.0,3874.472,3577.45,5670.283,4205.021,4646.682,4955.0,4700.0,6039.345,14635.55,8946.55,8613.0,15126.034,15316.099,15316.099,8613.9055,8613.9055,8613.9055,8613.9055,8613.9055,8613.9055,8613.9055,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,10500.2617,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614,0.0,0.0,6063.2614,6063.2614,6063.2614,6063.2614,6063.2614],"bg":[13988.536,7078.394,0.0,0.0,0.0,0.0,13885.201,13641.935,13905.362,7539.995,0.0,14306.473,7123.332,6936.0,6892.0,6981.308,9412.213,5159.0,7113.188,8486.768,7252.761,7426.389,0.0,0.0,13259.386,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,5165.3448,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,3591.138,0.0,0.0],"cpp":[112363.0,103408.814,100060.05,106962.7,113965.6,121320.3,127436.178,120106.009,109691.967,99372.44,95131.059,97017.059,86660.586,83411.726,80053.176,78831.459,76055.172,71289.641,71085.641,68672.453,66225.03,73607.819,75127.98,83740.98,98867.014,100923.727,134950.0,143563.9055,152177.811,160791.7165,169405.6219,178019.5274,186633.4329,195247.3384,200582.2552,205917.1721,211252.0889,216587.0058,221921.9226,227256.8394,232591.7563,237926.6731,243261.59,248596.5068,253931.4237,259266.3405,264601.2574,269936.1742,275271.091,280606.0079,285940.9247,291275.8416,296610.7584,301945.6753,307280.5921,312615.5089,317950.4258,323285.3426,328620.2595,333955.1763,339290.0932,344625.01,349959.9268,355294.8437,357766.9671,360239.0905,362711.214,365183.3374,367655.4608,370127.5842,372599.7076,375071.8311,377543.9545,380016.0779,382488.2013,384960.3247,387432.4482,389904.5716,392376.695,394848.8184,397320.9418,399793.0653,402265.1887,404737.3121,407209.4355,409681.5589,412153.6824,414625.8058,411034.6678,407443.5299,409915.6533,412387.7767,414859.9001,420923.1615,426986.4229],"rom":[1175.0,329.0,329.0,329.0,329.0,329.0,-2120.0,293.0,608.9,878.834,815.334,237.334,516.0,631.902,545.702,703.665,1100.215,1359.417,1815.417,11933.0,12089.0,22187.0,35146.0,42000.0,59073.0,63012.0,66951.0,66264.5816,65578.1632,64891.7448,64205.3265,63518.9081,62832.4897,62146.0713,61433.624,60721.1766,60008.7293,59296.282,58583.8346,57871.3873,57158.94,56446.4926,55734.0453,55021.598,54309.1506,53596.7033,52884.256,52171.8086,51459.3613,50746.914,50034.4666,49322.0193,48609.572,47897.1246,47184.6773,46472.23,45759.7826,45047.3353,44334.888,43622.4406,42909.9933,42197.546,41485.0986,40772.6513,40306.0696,39839.4878,39372.9061,38906.3244,38439.7427,37973.1609,37506.5792,37039.9975,36573.4158,36106.834,35640.2523,35173.6706,34707.0889,34240.5072,33773.9254,33307.3437,32840.762,32374.1803,31907.5985,31441.0168,30974.4351,30507.8534,30041.2716,29574.6899,32864.3978,36154.1058,35687.524,35220.9423,34754.3606,34287.7789,33821.1972],"ptr":[1352.0,1976.0,2340.0,1768.0,2132.0,1196.0,884.0,3068.0,2496.0,1976.0,1092.0,3172.0,2756.0,1404.0,2652.0,2730.0,2444.0,2600.0,13247.0,3120.0,21237.0,20454.0,15467.0,16798.0,16798.0,16798.0,5470.3881,5470.3881,5470.3881,5470.3881,5470.3881,5470.3881,5470.3881,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,7321.3787,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079,3289.7079],"ytdCg":5652334.806,"ytdBg":5628235.414,"cppCap":480000.0,"romCap":317000.0,"cgM":[774724.664,580883.828,614700.359,677956.796,843177.715,668726.439,637366.231,562823.774,291975.0],"bgM":[605020.0,523524.0,610629.0,641080.414,805460.0,766226.0,705819.0,452584.0,517893.0]},"BMO":{"cg":[39139.29,43211.26,43506.6,40950.0,43131.6,38915.0,42239.0,43744.74,37725.69,29910.41,39622.03,41150.61,45205.69,47580.45,42383.21,40410.73,40715.77,39697.28,47137.81,44389.5,41575.4,40116.55,41969.2,40884.48,31797.5,33380.49,43765.3871,43765.3871,43765.3871,43765.3871,43765.3871,43765.3871,43765.3871,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,0.0,0.0,46177.0,46177.0,46177.0,46177.0,46177.0],"bg":[53893.489,52615.141,44390.747,41109.566,43561.407,51036.464,54144.693,50380.95,34935.553,32074.427,51307.0,46302.382,54976.333,53018.076,43387.0,43486.536,33366.212,46697.194,51679.508,52423.557,53100.489,49648.069,56306.824,33377.507,45829.551,52638.999,52638.999,52638.999,52638.999,52638.999,52638.999,52638.999,52638.999,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,49884.5406,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,48675.7398,0.0,0.0],"cpp":[181069.0,166314.801,156910.92,156026.773,155867.207,196868.0,184746.536,172840.843,166204.633,168994.77,166830.753,155145.783,160113.044,150342.401,144904.775,143900.985,140825.179,148174.737,141174.823,136781.028,128746.971,117221.882,107690.363,93352.739,100859.712,86827.661,90239.0,81365.3881,72491.7762,63618.1643,54744.5524,45870.9405,36997.3286,28123.7167,25260.9094,22398.1021,19535.2948,16672.4875,13809.6803,10946.873,8084.0657,5221.2584,2358.4511,-504.3562,-3367.1635,-6229.9708,-9092.7781,-11955.5854,-14818.3926,-17681.1999,-20544.0072,-23406.8145,-26269.6218,-29132.4291,-31995.2364,-34858.0437,-37720.851,-40583.6583,-43446.4655,-46309.2728,-49172.0801,-52034.8874,-54897.6947,-57760.502,-60259.2418,-62757.9816,-65256.7213,-67755.4611,-70254.2009,-72752.9407,-75251.6804,-77750.4202,-80249.16,-82747.8998,-85246.6395,-87745.3793,-90244.1191,-92742.8589,-95241.5986,-97740.3384,-100239.0782,-102737.818,-105236.5577,-107735.2975,-110234.0373,-112732.7771,-115231.5168,-117730.2566,-166405.9964,-215081.7362,-217580.4759,-220079.2157,-222577.9555,-176400.9555,-130223.9555],"rom":[719890.4967,713335.2067,704488.9467,693046.3467,695717.3467,695962.7467,694538.7467,698472.7467,699453.0067,698074.3167,707118.9067,701884.8767,497994.0,501550.31,489250.86,476392.65,482832.92,481973.15,469813.87,393590.0,392067.5,395910.1,401361.55,395554.35,594800.0,594375.5,588336.01,584598.9994,580861.9887,577124.9781,573387.9674,569650.9568,565913.9461,562176.9355,553960.5672,545744.1988,537527.8305,529311.4622,521095.0938,512878.7255,504662.3572,496445.9888,488229.6205,480013.2522,471796.8838,463580.5155,455364.1472,447147.7788,438931.4105,430715.0422,422498.6738,414282.3055,406065.9372,397849.5688,389633.2005,381416.8322,373200.4638,364984.0955,356767.7272,348551.3588,340334.9905,332118.6222,323902.2538,315685.8855,306089.0179,296492.1503,286895.2827,277298.4151,267701.5476,258104.68,248507.8124,238910.9448,229314.0772,219717.2096,210120.342,200523.4744,190926.6069,181329.7393,171732.8717,162136.0041,152539.1365,142942.2689,133345.4013,123748.5338,114151.6662,104554.7986,94957.931,85361.0634,121941.1958,158521.3282,148924.4607,139327.5931,129730.7255,120133.8579,110536.9903],"ptr":[32584.0,34365.0,32064.0,43621.0,43377.0,37491.0,46173.0,44725.0,36347.0,38955.0,34388.0,33257.0,48762.0,35281.0,29525.0,46851.0,39856.0,27538.0,37238.0,42867.0,45418.0,45568.0,36162.0,39111.0,31373.0,27341.0,40028.3765,40028.3765,40028.3765,40028.3765,40028.3765,40028.3765,40028.3765,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,38805.365,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324,36580.1324],"ytdCg":9044441.574,"ytdBg":9044026.575,"cppCap":433000.0,"romCap":2326000.0,"haul":[47086.15,34331.725,44217.89,44552.87,40442.16,46623.82,41023.25,42688.9677,31981.0,50540.9,41469.3,45180.15,47375.2,39676.55,45203.15,38365.65,46326.85,44287.75,45913.03,47980.89,38212.55,49815.45,39606.05,46219.95,42750.04,46026.92,46026.92,46026.92,46026.92,46026.92,46026.92,46026.92,46026.92,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,47021.7333,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,46177.0,0.0,0.0,46177.0,46177.0,46177.0,46177.0,46177.0],"haulYtd":9203188.0,"haulBuma":[24234.03,20697.31,27390.41,25261.05,23532.36,27304.0,23886.79,23886.79,20188.89,25542.0,22218.65,25804.23,29816.86,24787.75,26669.5,22342.25,29480.1,25971.05,28696.13,29066.59,22544.2,29553.25,23777.05,28065.9,24439.19,28449.65,28449.65,28449.65,28449.65,28449.65,28449.65,28449.65,28449.65,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30564.1267,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,30015.05,0.0,0.0,30015.05,30015.05,30015.05,30015.05,30015.05],"haulBumaYtd":4715321.0,"haulMtl":[22852.12,13634.415,16827.48,19291.82,16909.8,19319.82,17136.46,17136.46,11792.11,24998.9,19250.65,19375.92,17558.34,14888.8,18533.65,16023.4,16846.75,18316.7,17216.9,18914.3,15668.35,20262.2,15829.0,18154.05,18310.85,17577.27,17577.27,17577.27,17577.27,17577.27,17577.27,17577.27,17577.27,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16457.6067,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,16161.95,0.0,0.0,16161.95,16161.95,16161.95,16161.95,16161.95],"haulMtlYtd":4487867.0,"cppBmo":[58893.0,50946.14,59825.675,59114.385,55511.515,64382.0,56673.18,57888.93,58944.7023,64689.3923,44058.9023,42211.6323,37469.251,35299.741,43203.641,40383.701,42428.781,36817.701,32227.231,33723.221,30131.831,33494.681,23795.781,26158.931,20823.461,9870.921,13282.0,11020.4671,8758.9342,6497.4013,4235.8684,1974.3355,-287.1974,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303,-2548.7303],"capBmo":110000.0,"cppSuaran":[122176.0,115368.661,97085.245,96912.388,100355.692,132486.0,128073.356,114951.913,107259.9307,104305.3777,122771.8507,112934.1507,122643.793,115042.66,101701.134,103517.284,98396.398,111357.036,108947.592,103057.807,98615.14,83727.201,83894.582,67193.808,80036.251,76956.74,76957.0,70344.921,63732.842,57120.763,50508.684,43896.605,37284.526,30672.447,27809.6397,24946.8324,22084.0251,19221.2178,16358.4106,13495.6033,10632.796,7769.9887,4907.1814,2044.3741,-818.4332,-3681.2405,-6544.0478,-9406.8551,-12269.6623,-15132.4696,-17995.2769,-20858.0842,-23720.8915,-26583.6988,-29446.5061,-32309.3134,-35172.1207,-38034.928,-40897.7352,-43760.5425,-46623.3498,-49486.1571,-52348.9644,-55211.7717,-57710.5115,-60209.2513,-62707.991,-65206.7308,-67705.4706,-70204.2104,-72702.9501,-75201.6899,-77700.4297,-80199.1695,-82697.9092,-85196.649,-87695.3888,-90194.1286,-92692.8683,-95191.6081,-97690.3479,-100189.0877,-102687.8274,-105186.5672,-107685.307,-110184.0468,-112682.7865,-115181.5263,-163857.2661,-212533.0059,-215031.7456,-217530.4854,-220029.2252,-173852.2252,-127675.2252],"capSuaran":323000.0,"cgM":[1047502.179,811346.746,819696.529,1031060.253,1011667.282,1069107.487,1091839.902,1098531.196,1063690.0],"bgM":[883287.0,818521.0,1024595.118,884990.586,1102182.871,1163268.0,975114.0,1020177.0,1171891.0]},"SMO":{"cg":[12929.0,14201.0,12586.0,14101.0,12343.0,11189.0,10745.0,10113.24,8585.75,11371.91,11371.91,11371.91,15863.23,16203.67,15225.68,15442.82,16610.63,16141.55,16867.76,13248.9,13082.48,15015.0,17015.95,19667.2,19667.2,19667.2,13134.9032,13134.9032,13134.9032,13134.9032,13134.9032,13134.9032,13134.9032,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,13958.1,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517,0.0,0.0,14297.5517,14297.5517,14297.5517,14297.5517,14297.5517],"bg":[5074.0,11443.0,12656.0,10158.0,17558.0,14335.0,813.0,19887.137,12719.381,6158.469,6130.899,12719.381,15551.661,796.897,16606.367,19701.461,15037.495,15649.16,19994.388,16658.0,17338.0,16581.0,6310.0,19855.0,17418.0,20324.0,20324.0,20324.0,20324.0,20324.0,20324.0,20324.0,20324.0,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,18180.8116,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,20602.2222,41204.2222,41204.2222,0.0,0.0,0.0,0.0],"cpp":[239204.0,247059.0,249817.0,249747.0,253690.0,251165.0,248019.0,257951.0,248177.103,244043.472,249256.913,254497.924,272077.835,272389.404,287796.177,286415.49,282156.849,283729.984,284222.374,281100.746,277691.646,273436.126,271870.126,282576.076,282388.276,284637.476,271151.0,263961.9032,256772.8065,249583.7097,242394.6129,235205.5161,228016.4194,220827.3226,216604.611,212381.8994,208159.1878,203936.4762,199713.7646,195491.053,191268.3414,187045.6298,182822.9182,178600.2067,174377.4951,170154.7835,165932.0719,161709.3603,157486.6487,153263.9371,149041.2255,144818.5139,140595.8023,136373.0907,132150.3791,127927.6675,123704.9559,119482.2443,115259.5328,111036.8212,106814.1096,102591.398,98368.6864,94145.9748,87841.3043,81536.6338,75231.9632,68927.2927,62622.6222,56317.9517,50013.2812,43708.6107,37403.9401,31099.2696,24794.5991,18489.9286,12185.2581,5880.5875,-424.083,-6728.7535,-13033.424,-19338.0945,-25642.765,-31947.4356,-38252.1061,-44556.7766,-50861.4471,-57166.1176,-77768.3399,-118972.5621,-145879.2326,-131581.6809,-117284.1292,-102986.5775,-88689.0257],"rom":[1970.656,1345.0,1345.0,1345.0,1345.0,1345.0,228.0,1865.0,2321.76,4770.01,3650.1,2530.19,2247.0,3346.02,1211.51,6958.19,7279.83,11273.0,10170.47,11458.07,15212.15,18811.65,14790.41,9388.98,7741.0,2496.32,-2748.36,-2731.361,-2714.3619,-2697.3629,-2680.3639,-2663.3648,-2646.3658,-2629.3668,-2614.3328,-2599.2988,-2584.2648,-2569.2308,-2554.1968,-2539.1628,-2524.1288,-2509.0948,-2494.0608,-2479.0268,-2463.9928,-2448.9588,-2433.9248,-2418.8908,-2403.8568,-2388.8228,-2373.7888,-2358.7548,-2343.7208,-2328.6868,-2313.6528,-2298.6188,-2283.5848,-2268.5508,-2253.5168,-2238.4828,-2223.4488,-2208.4148,-2193.3808,-2178.3468,-2213.7537,-2249.1606,-2284.5675,-2319.9744,-2355.3813,-2390.7882,-2426.1951,-2461.6019,-2497.0088,-2532.4157,-2567.8226,-2603.2295,-2638.6364,-2674.0433,-2709.4502,-2744.8571,-2780.264,-2815.6709,-2851.0778,-2886.4847,-2921.8916,-2957.2985,-2992.7054,-3028.1123,9227.1929,21482.4981,21447.0912,21411.6843,21376.2774,21340.8705,21305.4636],"ptr":[10050.0,9298.0,11028.0,11672.0,9724.0,10072.0,8684.0,10570.0,11034.0,10252.0,10252.0,10252.0,14752.0,10964.0,19196.0,13096.0,14336.0,12286.0,14736.0,14952.0,14360.0,9416.0,8776.0,9408.0,11584.0,11584.0,11584.1613,11584.1613,11584.1613,11584.1613,11584.1613,11584.1613,11584.1613,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,11957.2,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052,12255.3052],"ytdCg":2853038.83,"ytdBg":2670438.011,"cppCap":390000.0,"romCap":37500.0,"cgM":[396521.78,294218.47,301454.34,297911.31,301654.8,279306.56,287866.8,374143.77,319961.0],"bgM":[293107.0,148683.0,211192.882,312321.0,385514.129,398796.0,417497.0,235493.0,267834.0]},"GMO":{"cg":[27730.06,27335.22,21524.04,27146.54,23512.59,22270.56,28151.64,15912.0,16043.0,13070.44,19690.17,25047.14,18493.43,21130.64,24843.71,24843.71,22348.227,22599.69,25591.5,20952.05,16503.6,16450.25,21887.31,29702.63,26462.9,29250.48,23419.3548,23419.3548,23419.3548,23419.3548,23419.3548,23419.3548,23419.3548,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,23400.0,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931,0.0,0.0,22413.7931,22413.7931,22413.7931,22413.7931,22413.7931],"bg":[19890.387,26032.786,26546.778,26599.266,23736.865,30041.251,25873.395,25637.673,18981.102,28712.666,23848.025,20802.256,19226.136,22890.495,21613.767,24548.922,24980.305,25460.246,26167.194,27323.095,26361.231,26877.494,24486.464,25819.362,24288.683,29074.835,29074.835,29074.835,29074.835,29074.835,29074.835,29074.835,29074.835,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,25521.9384,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,22315.7876,0.0,0.0],"cpp":[62328.0,93307.054,94609.488,89586.75,90134.024,81208.0,73437.309,75715.554,65989.881,63051.779,47409.553,43251.698,66551.579,65818.873,64059.018,67288.961,67583.749,64951.671,62091.115,54914.714,48543.669,38686.038,28258.794,25659.64,29542.908,31717.125,35684.0,30028.5198,24373.0397,18717.5595,13062.0794,7406.5992,1751.119,-3904.3611,-6026.2995,-8148.2379,-10270.1763,-12392.1147,-14514.0531,-16635.9915,-18757.9299,-20879.8683,-23001.8067,-25123.7451,-27245.6835,-29367.6219,-31489.5603,-33611.4987,-35733.4371,-37855.3755,-39977.3139,-42099.2523,-44221.1907,-46343.1291,-48465.0675,-50587.0059,-52708.9443,-54830.8827,-56952.8211,-59074.7595,-61196.6979,-63318.6363,-65440.5747,-67562.5131,-67464.5076,-67366.5022,-67268.4967,-67170.4912,-67072.4857,-66974.4802,-66876.4747,-66778.4693,-66680.4638,-66582.4583,-66484.4528,-66386.4473,-66288.4419,-66190.4364,-66092.4309,-65994.4254,-65896.4199,-65798.4144,-65700.409,-65602.4035,-65504.398,-65406.3925,-65308.387,-65210.3815,-87526.1692,-109841.9568,-109743.9513,-109645.9458,-109547.9403,-87134.1472,-64720.3541],"rom":[50869.441,50869.441,50869.441,50869.441,50869.441,36389.0,36389.0,29843.0,29843.0,29843.0,29843.0,29843.0,1505.0,1940.57,2826.93,6980.22,10701.51,20127.0,20385.58,24652.63,33364.58,42134.98,49295.73,47245.42,39683.0,41214.5,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41,38729.41],"ptr":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1054.0,2996.0,9342.0,8910.0,3431.0,4663.0,11085.0,11556.0,10164.0,7564.0,624.0,2715.0,7973.5,2412.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ytdCg":5732841.088,"ytdBg":5713440.0,"cppCap":110000.0,"romCap":105000.0,"cgM":[745745.129,610072.725,602933.11,561070.538,548676.883,567207.573,679083.995,748223.135,669828.0],"bgM":[689542.0,609296.0,585970.0,544202.0,577685.236,644848.0,595586.0,673057.0,687498.0]},"BMO3":{"cg":[2305.11,1990.65,1824.54,3109.08,2800.58,1783.56,2052.52,3296.91,2050.91,1756.16,1756.16,1756.16,2067.01,3221.8,3087.6,3432.36,2044.08,1373.7,1829.36,3141.21,3101.48,3256.82,3386.61,3497.98,3497.98,3497.98,2126.7419,2126.7419,2126.7419,2126.7419,2126.7419,2126.7419,2126.7419,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1570.7,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379,0.0,0.0,1402.1379,1402.1379,1402.1379,1402.1379,1402.1379],"bg":[10218.573,9554.919,9850.331,3144.583,1727.564,5541.458,1226.639,3458.547,0.0,4830.304,4103.784,13828.018,6218.598,2305.075,4851.672,0.0,0.0,4780.049,2941.647,1772.686,0.0,4750.561,4476.16,0.0,4693.272,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1737.364,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,1881.2759,3762.2759,3762.2759,0.0,0.0,0.0,0.0],"cpp":[76659.0,68745.537,61181.268,53155.477,53119.974,53069.0,49311.102,50136.983,49975.346,52026.256,48952.112,46604.488,36902.02,32750.432,33667.157,31903.085,35335.445,37379.525,33973.176,33313.449,34681.973,37783.453,36289.712,35200.162,38698.142,37502.85,37473.0,39599.7419,41726.4839,43853.2258,45979.9677,48106.7097,50233.4516,52360.1935,52193.5295,52026.8655,51860.2015,51693.5374,51526.8734,51360.2094,51193.5454,51026.8813,50860.2173,50693.5533,50526.8893,50360.2252,50193.5612,50026.8972,49860.2331,49693.5691,49526.9051,49360.2411,49193.577,49026.913,48860.249,48693.585,48526.9209,48360.2569,48193.5929,48026.9289,47860.2648,47693.6008,47526.9368,47360.2727,46881.1348,46401.9968,45922.8589,45443.7209,44964.5829,44485.445,44006.307,43527.169,43048.0311,42568.8931,42089.7551,41610.6172,41131.4792,40652.3412,40173.2033,39694.0653,39214.9273,38735.7894,38256.6514,37777.5134,37298.3755,36819.2375,36340.0995,35860.9616,33979.6857,30217.4098,27857.2718,29259.4097,30661.5477,32063.6856,33465.8235],"rom":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ptr":null,"ytdCg":819049.331,"ytdBg":765999.0,"cppCap":150000.0,"romCap":0.0,"cgM":[35318.417,9078.02,39649.18,84367.48,111408.654,126225.222,146907.12,199619.238,66476.0],"bgM":[43006.0,9659.0,25519.0,79241.0,150363.0,107961.0,121160.0,149231.0,79859.0]}},"sob":{"LMO":81181.0,"BMO":128090.0,"SMO":88145.0,"GMO":132038.0,"BMO3":18825.0},"actualMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"remarks":[{"site":"BMO 1&2","no":"1","activity":"Release PPKH 8.5","dic":"License","status":"Delay","remarks":"Terdapat potensi loss sebesar 400kton coal jika izin PPKH tidak release sesuai due date"},{"site":"BMO 1&2","no":"2","activity":"Additional unit BUMA LMO 3 unit ke suaran","dic":"Operation","status":"On Progress","remarks":"Untuk mendukung produksi coal hauling BinSua ke 13.4 Juta ton"},{"site":"BMO 1&2","no":"3","activity":"4 Additional Vessel unit EHE","dic":"GMOCM","status":"Done","remarks":"Kebutuhan untuk menambah kapasitas coal hauling BinSua"},{"site":"BMO 1&2","no":"4","activity":"Maintenance ATR Operator SDT","dic":"MTL","status":"On Progress","remarks":"Terdapat potensi loss sebesar 360kton coal jika manpower not fulfill"},{"site":"LMO","no":"1","activity":"Operational Start BUMA LMO","dic":"Operation","status":"On Progress","remarks":"untuk mendukung outlook produksi LMO ke 6.3 Juta"},{"site":"LMO","no":"2","activity":"Add Barging LMO","dic":"PQSC","status":"On Progress","remarks":"Perlu peningkatan aktivitas barging untuk mengurangi stock CPP LMO"},{"site":"SMO","no":"1","activity":"Perbaikan PA unit","dic":"Operation","status":"On Progress","remarks":"Dukungan sparepart dan mekanik di Plant untuk percepatan perbaikan PA unit"},{"site":"GMO","no":"1","activity":"Peningkatan kapasitas barging","dic":"PQSC","status":"On Progress","remarks":"Memastikan coal supply lancar dan antisipasi tongkang kandas"}],"sobMonth":"2026-08"}/*SYNC-END*/;
+function fromDoc(doc) {
+  const dates = doc.dates.map((iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); });
+  return { dates, sites: doc.sites, updated: doc.updated, file: doc.file, sob: doc.sob, syncedAt: doc.syncedAt, months: doc.actualMonths || [], remarks: doc.remarks || [], sobMonth: doc.sobMonth || '' };
+}
+
+// ---- Aktual harian: kolom harian s.d. ACTUAL_UNTIL dipindah ke YTD aktual; sisanya Plan R3MMP ----
+const ACTUAL_UNTIL = '2026-10-23';
+// Floating stock (input manual, menggantikan Stock on Barge sheet Plan)
+const FLOAT_STOCK = { asOf: 'End Sep 2026', sites: { LMO: 27930, BMO: 124721, SMO: 26576, GMO: 73861, BMO3: 30982 } };
+FLOAT_STOCK.value = Object.values(FLOAT_STOCK.sites).reduce((a, v) => a + v, 0);
+let ACT_DATES = [], YTD_BASE = null;
+function applyActual(D, until) {
+  if (!until || D.actDates) return D;
+  const [y, m, dd] = until.split('-').map(Number), t = Date.UTC(y, m - 1, dd);
+  let k = D.dates.findIndex((d) => d.getTime() > t);
+  if (k < 0) k = D.dates.length;
+  if (k <= 0 || k >= D.dates.length) return D;
+  const s0 = (a) => (a ? a.slice(0, k).reduce((x, v) => x + v, 0) : 0);
+  const sites = {}, act = {};
+  Object.keys(D.sites).forEach((s) => {
+    const S = D.sites[s], O = { ...S };
+    ['cg', 'bg', 'ptr', 'haul', 'haulBuma', 'haulMtl'].forEach((key) => { if (S[key]) O[key] = S[key].slice(k); });
+    ['cpp', 'rom', 'cppBmo', 'cppSuaran'].forEach((key) => { if (S[key]) O[key] = S[key].slice(k); });
+    O.ytdCg = (S.ytdCg || 0) + s0(S.cg);
+    O.ytdBg = (S.ytdBg || 0) + s0(S.bg);
+    if (S.haul) O.haulYtd = (S.haulYtd || 0) + s0(S.haul);
+    if (S.haulBuma) O.haulBumaYtd = (S.haulBumaYtd || 0) + s0(S.haulBuma);
+    if (S.haulMtl) O.haulMtlYtd = (S.haulMtlYtd || 0) + s0(S.haulMtl);
+    if (O.ptr && !O.ptr.some((v) => v > 0)) O.ptr = null;
+    sites[s] = O;
+    act[s] = {};
+    ['cg', 'bg', 'ptr', 'haul', 'haulBuma', 'haulMtl'].forEach((key) => { if (S[key]) act[s][key] = S[key].slice(0, k); });
+    ['cpp', 'rom', 'cppBmo', 'cppSuaran'].forEach((key) => { if (S[key]) act[s][key] = S[key].slice(1, k + 1); });
+  });
+  return { ...D, dates: D.dates.slice(k), sites, act, actDates: D.dates.slice(0, k), ytdBase: new Date(D.dates[0].getTime() - DAY) };
+}
+
+// ---- Baca file Excel (sheet "Skenario 0" + "Plan") ----
+function fmtStamp(ms) {
+  const d = new Date(ms), tz = 'Asia/Makassar';
+  const day = d.toLocaleDateString('id-ID', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+  const time = d.toLocaleTimeString('id-ID', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).replace('.', ':');
+  return `${day} · ${time} WITA`;
+}
+function parseWorkbook(X, buf, fileName, lastModified) {
+  const ws = X.read(buf, { type: 'array' }).Sheets;
+  const sh = ws['Skenario 0'];
+  if (!sh) throw new Error('sheet "Skenario 0" tidak ditemukan');
+  const rows = X.utils.sheet_to_json(sh, { header: 1, raw: true, defval: null, blankrows: true });
+  const lab = (r) => String((r && r[0]) ?? '').trim().toUpperCase();
+  const find = (name) => { const i = rows.findIndex((r) => lab(r) === name); if (i < 0) throw new Error(`baris "${name}" tidak ditemukan`); return i; };
+  const block = (name, extra) => {
+    const i = find(name), out = {};
+    for (let k = i + 1; k < rows.length && lab(rows[k]); k++) { let key = lab(rows[k]); if (key.startsWith('BMO') && !key.startsWith('BMO3')) key = 'BMO'; if (!out[key]) out[key] = rows[k]; }
+    (extra || []).forEach((e) => { if (!out[e]) out[e] = []; });
+    return out;
+  };
+  const num = (v) => (typeof v === 'number' && isFinite(v) ? v : 0);
+  const hdr = rows[find('CG')];
+  const dates = [];
+  for (let c = 2; c < hdr.length && typeof hdr[c] === 'number'; c++) dates.push(new Date(Math.round((hdr[c] - 25569) * DAY)));
+  const n = dates.length;
+  if (n < 2) throw new Error('kolom tanggal harian tidak terbaca');
+  const daily = (r) => Array.from({ length: n }, (_, i) => num(r && r[2 + i]));
+  const stock = (r) => Array.from({ length: n + 1 }, (_, k) => num(r && r[1 + k]));
+  const CG = block('CG'), BG = block('BARGING'), CPP = block('CPP STOCK'), PTR = block('PTR'), ROM = block('PIT ROM');
+  let BGC = {}; try { BGC = block('BARGING CUMULATIVE'); } catch (e) { BGC = {}; }
+  const CAPR = block('CAPACITY PIT ROM'), CAPC = block('CAPACITY CPP');
+  const sites = {};
+  SITES.forEach((s) => {
+    if (!CG[s] || !BG[s] || !CPP[s]) throw new Error(`data site ${s} tidak lengkap`);
+    const ptr = PTR[s] ? daily(PTR[s]) : null;
+    let cpp = stock(CPP[s]), cppCap = num(CAPC[s] && CAPC[s][1]);
+    if (s === 'BMO' && CPP.SUARAN) { const su = stock(CPP.SUARAN); cpp = cpp.map((v, k) => v + su[k]); cppCap += num(CAPC.SUARAN && CAPC.SUARAN[1]); }
+    sites[s] = {
+      cg: daily(CG[s]), bg: daily(BG[s]), cpp, rom: stock(ROM[s]), ptr: ptr && sum(ptr) > 0 ? ptr : null,
+      ytdCg: num(CG[s][1]), ytdBg: num((BGC[s] || BG[s])[1]), cppCap, romCap: num(CAPR[s] && CAPR[s][1])
+    };
+  });
+  let HAUL = {}; try { HAUL = block('HAULING BINSUA'); } catch (e) { HAUL = {}; }
+  if (HAUL.BMO) {
+    Object.assign(sites.BMO, { haul: daily(HAUL.BMO), haulYtd: num(HAUL.BMO[1]) });
+    if (HAUL.BUMA) Object.assign(sites.BMO, { haulBuma: daily(HAUL.BUMA), haulBumaYtd: num(HAUL.BUMA[1]) });
+    if (HAUL.MTL) Object.assign(sites.BMO, { haulMtl: daily(HAUL.MTL), haulMtlYtd: num(HAUL.MTL[1]) });
+  }
+  if (CPP.BMO) Object.assign(sites.BMO, { cppBmo: stock(CPP.BMO), capBmo: num(CAPC.BMO && CAPC.BMO[1]) });
+  if (CPP.SUARAN) Object.assign(sites.BMO, { cppSuaran: stock(CPP.SUARAN), capSuaran: num(CAPC.SUARAN && CAPC.SUARAN[1]) });
+  let sob = null, sobMonth = '';
+  const months = [];
+  const plan = ws.Plan;
+  if (plan) {
+    const pr = X.utils.sheet_to_json(plan, { header: 1, raw: true, defval: null, blankrows: true });
+    const i = pr.findIndex((r) => lab(r) === 'STOCK ON BARGE');
+    let lastC = -1;
+    if (i >= 0) { sob = {}; for (let k = i + 1; k < pr.length && lab(pr[k]); k++) { let c = -1; for (let j = 1; j < pr[k].length; j++) if (typeof pr[k][j] === 'number') c = j; sob[lab(pr[k])] = c > 0 ? pr[k][c] : 0; if (c > 0) lastC = c; } }
+    const h = pr.findIndex((r) => lab(r) === 'COAL GETTING AKTUAL');
+    if (h >= 0) {
+      const cols = [];
+      for (let c = 1; c < pr[h].length; c++) if (typeof pr[h][c] === 'number' && pr[h][c] > 20000) cols.push(c);
+      cols.forEach((c) => { const d = new Date(Math.round((pr[h][c] - 25569) * DAY)); months.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`); });
+      const nrm = (k) => { const x = lab(pr[k]); return x.startsWith('BMO') && !x.startsWith('BMO3') ? 'BMO' : x; };
+      for (let k = h + 1; k < pr.length && lab(pr[k]); k++) { const sn = nrm(k); if (sites[sn] && !sites[sn].cgM) sites[sn].cgM = cols.map((c) => num(pr[k][c])); }
+      const hb = pr.findIndex((r) => lab(r) === 'COAL BARGING ACTUAL');
+      if (hb >= 0) for (let k = hb + 1; k < pr.length && lab(pr[k]); k++) { const sn = nrm(k); if (sites[sn] && !sites[sn].bgM) sites[sn].bgM = cols.map((c) => num(pr[k][c])); }
+      if (lastC > 0 && typeof pr[h][lastC] === 'number') { const d = new Date(Math.round((pr[h][lastC] - 25569) * DAY)); sobMonth = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; }
+    }
+  }
+  const remarks = [];
+  const rk = Object.keys(ws).find((n) => n.trim().toLowerCase() === 'remarks');
+  if (rk) {
+    const rr = X.utils.sheet_to_json(ws[rk], { header: 1, raw: true, defval: null, blankrows: false });
+    let site = '';
+    const t = (v) => (v === null || v === undefined ? '' : String(v).trim());
+    rr.slice(1).forEach((r) => {
+      if (![2, 3, 4, 5].some((c) => t(r[c]))) return;
+      if (t(r[0])) site = t(r[0]);
+      remarks.push({ site, no: t(r[1]), activity: t(r[2]), dic: t(r[3]), status: t(r[4]), remarks: t(r[5]) });
+    });
+  }
+  return { dates, sites, updated: fmtStamp(lastModified || Date.now()), file: fileName, sob, sobMonth, months, remarks };
+}
+
+// ---- Konteks periode (diisi ulang setiap render) ----
+let N = 94, DATES = [], SEGS = [];
+function setContext(D) {
+  DATES = D.dates; N = DATES.length; SEGS = [];
+  ACT_DATES = D.actDates || []; YTD_BASE = D.ytdBase || new Date(DATES[0].getTime() - DAY);
+  DATES.forEach((d, i) => {
+    const key = d.getUTCFullYear() * 12 + d.getUTCMonth(), last = SEGS[SEGS.length - 1];
+    if (last && last.key === key) last.b = i + 1; else SEGS.push({ key, m: d.getUTCMonth(), y: d.getUTCFullYear(), a: i, b: i + 1 });
+  });
+  SEGS.forEach((g) => {
+    const first = DATES[g.a].getUTCDate(), lastD = DATES[g.b - 1].getUTCDate();
+    const dim = new Date(Date.UTC(g.y, g.m + 1, 0)).getUTCDate();
+    g.label = first === 1 && lastD === dim ? MONL[g.m] : `${first}–${lastD} ${MON[g.m]}`;
+  });
+}
+function lab(d) { return d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; }
+function dayLab(i) { return lab(DATES[i]); }
+function dlab(k) { return k === 0 ? lab(new Date(DATES[0].getTime() - DAY)) : dayLab(k - 1); }
+function dayTicks(W, x, shift) {
+  const idx = [0].concat(SEGS.slice(1).map((g) => g.a), [N - 1]);
+  const out = [];
+  idx.forEach((i) => { if (!out.length || i - out[out.length - 1] >= 5 || i === N - 1) out.push(i); });
+  if (out.length > 2 && out[out.length - 1] - out[out.length - 2] < 5) out.splice(out.length - 2, 1);
+  const t = out.map((i) => ({ left: ((x(i + shift) / W) * 100).toFixed(2), label: dayLab(i) }));
+  if (shift) t[0] = { left: '0.00', label: dlab(0) };
+  return t;
+}
+
+function fmt(n) { const r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('id-ID'); }
+function pct(a, b) { return a < 0 ? 'defisit' : Math.round((a / b) * 100) + '%'; }
+function short(v) {
+  const a = Math.abs(v), sg = v < 0 ? '−' : '';
+  if (a >= 1e6) return sg + (a / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' Mt';
+  if (a >= 1e3) return sg + Math.round(a / 1e3).toLocaleString('id-ID') + ' kt';
+  return sg + Math.round(a);
+}
+function sum(a) { return a.reduce((s, v) => s + v, 0); }
+function niceStep(v) {
+  if (v <= 0) return 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(v)));
+  const f = v / mag;
+  return ([1, 2, 2.5, 5, 10].find((x) => x >= f) || 10) * mag;
+}
+function axis(lo, hi, maxTicks) {
+  maxTicks = maxTicks || 6;
+  if (hi <= lo) hi = lo + 1;
+  const raw = (hi - lo) / maxTicks, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  let step = mag * 10;
+  for (const m of [1, 2, 2.5, 5, 10]) { const st = m * mag; if (Math.ceil(hi / st - 1e-9) - Math.floor(lo / st + 1e-9) <= maxTicks) { step = st; break; } }
+  return { lo: Math.floor(lo / step + 1e-9) * step, hi: Math.ceil(hi / step - 1e-9) * step, step };
+}
+function ticksOf(ax, y, off) {
+  const out = [];
+  for (let v = ax.lo; v <= ax.hi + ax.step / 2; v += ax.step) out.push({ v, top: (y(v) - off).toFixed(0), label: short(Math.abs(v) < 1e-6 ? 0 : v) });
+  return out;
+}
+function gridOf(ax, y, W) {
+  let g = '';
+  for (let v = ax.lo; v <= ax.hi + ax.step / 2; v += ax.step) if (Math.abs(v) > 1e-6) g += `M0 ${y(v).toFixed(1)}H${W}`;
+  return g;
+}
+function trendPath(arr, x, y) {
+  const n = arr.length;
+  let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  arr.forEach((v, i) => { sx += i; sy += v; sxx += i * i; sxy += i * v; });
+  const b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n;
+  return `M${x(0).toFixed(1)} ${y(a).toFixed(1)}L${x(n - 1).toFixed(1)} ${y(a + b * (n - 1)).toFixed(1)}`;
+}
+function linePath(vals, x, y) { return vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(''); }
+
+function simulate(D, s) {
+  const S = D.sites[s];
+  const adj = [], adjCpp = [S.cpp[0]], inflow = [];
+  let avail = S.cpp[0];
+  for (let i = 0; i < N; i++) {
+    const inf = S.cpp[i + 1] - S.cpp[i] + S.bg[i];
+    inflow.push(inf);
+    const supply = Math.max(0, avail) + inf;
+    const x = Math.max(0, Math.min(S.bg[i], supply));
+    adj.push(x);
+    avail = supply - x;
+    adjCpp.push(avail);
+  }
+  return { cg: S.cg, bg: S.bg, adj, adjCpp, inflow, cpp: S.cpp, rom: S.rom, ptr: S.ptr };
+}
+
+function movement(cg, bg, adj) {
+  const W = 1220, H = 280;
+  const ax = axis(0, Math.max(...cg, ...bg, 1) * 1.08, 6);
+  const x = (i) => (i / (N - 1)) * W, y = (v) => H - ((v - ax.lo) / (ax.hi - ax.lo)) * H;
+  const grid = gridOf(ax, y, W), yTicks = ticksOf(ax, y, 8);
+  const differs = adj.some((v, i) => Math.abs(v - bg[i]) > 0.5);
+  return {
+    grid, yTicks, cg: linePath(cg, x, y), bg: linePath(bg, x, y), adj: differs ? linePath(adj, x, y) : '',
+    cgTrend: trendPath(cg, x, y), bgTrend: trendPath(bg, x, y), xTicks: dayTicks(W, x, 0),
+    cgAvg: fmt(sum(cg) / N), bgAvg: fmt(sum(bg) / N)
+  };
+}
+
+function ptrRtc(ptr, rtc, sub, romStart, romEnd) {
+  const W = 1220, H = 200, has = !!ptr;
+  const ax = axis(0, Math.max(...rtc, ...(ptr || []), 1) * 1.08, 5);
+  const x = (i) => (i / (N - 1)) * W, y = (v) => H - ((v - ax.lo) / (ax.hi - ax.lo)) * H;
+  const grid = gridOf(ax, y, W), yTicks = ticksOf(ax, y, 8);
+  const remarks = [];
+  let gapArea = '';
+  const endL = dayLab(N - 1);
+  if (has) {
+    const P = sum(ptr), R = sum(rtc);
+    gapArea = 'M' + rtc.map((v, i) => `${x(i).toFixed(1)} ${y(Math.max(v, ptr[i])).toFixed(1)}`).join('L') + 'L' + ptr.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).reverse().join('L') + 'Z';
+    if (R > P) remarks.push({ ...LV.crit, text: `RTC ${fmt(R)} t melebihi PTR ${fmt(P)} t (${pct(R, P)} dari PTR) → Pit ROM tergerus dari ${fmt(romStart)} t menjadi ${fmt(romEnd)} t di ${endL}.` });
+    else remarks.push({ ...LV.ok, text: `PTR ${fmt(P)} t ≥ RTC ${fmt(R)} t → Pit ROM bertambah ke ${fmt(romEnd)} t di ${endL}.` });
+    remarks.push({ ...LV.info, text: `Rata-rata PTR ${fmt(P / N)} t/hari vs RTC ${fmt(R / N)} t/hari. Area merah = RTC di atas PTR.` });
+  } else {
+    remarks.push({ ...LV.info, text: `Skema PTC: coal getting langsung dari pit ke CPP tanpa PTR/RTC. Grafik menampilkan PTC harian (rata-rata ${fmt(sum(rtc) / N)} t/hari).` });
+  }
+  return {
+    hasPtr: has, labB: has ? 'RTC (ROM → CPP)' : 'PTC (pit → CPP)', sub, grid, yTicks, remarks,
+    a: has ? linePath(ptr, x, y) : '', b: linePath(rtc, x, y), gapArea: has ? gapArea : '', xTicks: dayTicks(W, x, 0)
+  };
+}
+
+function stockChart(title, vals, cap, color) {
+  const W = 524, H = 190, n = vals.length;
+  const dMax = Math.max(...vals), dMin = Math.min(...vals);
+  const span0 = Math.max(dMax, 0) - Math.min(0, dMin);
+  const capShown = cap > 0 && (cap <= span0 * 2.2 || dMax > cap);
+  const top = Math.max(capShown ? cap : 0, dMax, span0 === 0 ? 1000 : 0), bot = Math.min(0, dMin);
+  const pad = Math.max(top - bot, 1000) * 0.06;
+  const ax = span0 === 0 && !capShown ? axis(0, 1000, 4) : axis(bot < 0 ? bot - pad : 0, top + pad, 5);
+  const x = (i) => (i / (n - 1)) * W, y = (v) => H - ((v - ax.lo) / (ax.hi - ax.lo)) * H;
+  const z = y(0), cy = y(capShown ? cap : ax.hi);
+  const grid = gridOf(ax, y, W), yTicks = ticksOf(ax, y, 7);
+  const band = (base, f) => `M0 ${base.toFixed(1)}` + vals.map((v, i) => `L${x(i).toFixed(1)} ${y(f(v)).toFixed(1)}`).join('') + `L${W} ${base.toFixed(1)}Z`;
+  const overDays = vals.map((v, k) => ({ v, k })).filter((o) => cap > 0 && o.v > cap);
+  const negDays = vals.map((v, k) => ({ v, k })).filter((o) => o.v < 0);
+  const peak = Math.max(...vals), low = Math.min(...vals);
+  const remarks = [];
+  if (cap === 0 && peak === 0 && low === 0) remarks.push({ ...LV.info, text: 'Tidak ada stock & kapasitas Pit ROM — site memakai skema PTC (langsung ke CPP).' });
+  if (overDays.length) {
+    const pk = overDays.reduce((a, b) => (b.v > a.v ? b : a));
+    remarks.push({ ...LV.crit, text: `Melebihi kapasitas ${fmt(cap)} t selama ${overDays.length} hari (${dlab(overDays[0].k)} – ${dlab(overDays[overDays.length - 1].k)}); puncak ${fmt(pk.v)} t = ${pct(pk.v, cap)} kapasitas pada ${dlab(pk.k)}.` });
+  }
+  if (negDays.length) remarks.push({ ...LV.crit, text: `Stock negatif mulai ${dlab(negDays[0].k)}; terendah ${fmt(low)} t. Stock fisik tidak mencukupi rencana.` });
+  if (!overDays.length && !negDays.length && cap > 0) remarks.push({ ...LV.ok, text: `Dalam batas kapasitas ${fmt(cap)} t; utilisasi puncak ${pct(peak, cap)}, akhir periode ${pct(vals[n - 1], cap)}.` });
+  if (!negDays.length && low >= 0 && cap > 0 && peak !== low && low < cap * 0.05) remarks.push({ ...LV.warn, text: `Hampir habis: titik terendah ${fmt(low)} t (${pct(low, cap)} kapasitas) pada ${dlab(vals.indexOf(low))}.` });
+  if (cap > 0 && !capShown) remarks.push({ ...LV.info, text: `Garis kapasitas (${fmt(cap)} t) tidak ditampilkan agar skala proporsional — stock maksimal hanya ${pct(Math.max(peak, 0), cap)} kapasitas.` });
+  if (cap > 0 && peak === low) remarks.push({ ...LV.info, text: `Stock tidak bergerak (${fmt(peak)} t) sepanjang periode plan.` });
+  return {
+    title, color, grid, yTicks, zeroY: z.toFixed(1),
+    line: linePath(vals, x, y),
+    area: band(z, (v) => Math.max(0, Math.min(v, cap > 0 ? cap : v))),
+    over: capShown ? band(cy, (v) => Math.max(v, cap)) : '',
+    neg: band(z, (v) => Math.min(v, 0)),
+    capLine: capShown ? `M0 ${cy.toFixed(1)}H${W}` : '',
+    xTicks: dayTicks(W, x, 1),
+    remarks
+  };
+}
+
+function evaluate(D, s) {
+  const S = D.sites[s], d = simulate(D, s);
+  const q = { cg: sum(d.cg), bg: sum(d.bg), adj: sum(d.adj) };
+  const full = { cg: S.ytdCg + q.cg, bg: S.ytdBg + q.bg, adj: S.ytdBg + q.adj };
+  const cppEnd = d.cpp[N], romEnd = d.rom[N];
+  const lastSeg = SEGS[SEGS.length - 1];
+  const lastBg = d.bg.slice(lastSeg.a, lastSeg.b).filter((v) => v > 0);
+  const avgLastBg = lastBg.length ? sum(lastBg) / lastBg.length : 0;
+  const cover = cppEnd > 0 && avgLastBg > 0 ? cppEnd / avgLastBg : 0;
+  const period = `${dayLab(0)}–${dayLab(N - 1)}`;
+  const alerts = [], actions = [];
+  if (q.cg < q.bg) {
+    alerts.push({ ...LV.warn, title: 'Coal getting < coal barging', text: `Plan ${period}: CG ${fmt(q.cg)} t vs barging ${fmt(q.bg)} t → stock CPP tergerus dari ${fmt(d.cpp[0])} t ke ${fmt(cppEnd)} t.` });
+  } else {
+    alerts.push({ ...LV.ok, title: 'Coal getting ≥ coal barging', text: `Plan ${period}: CG ${fmt(q.cg)} t vs barging ${fmt(q.bg)} t; stock CPP bertambah.` });
+  }
+  const cppNeg = d.cpp.findIndex((v) => v < 0);
+  if (cppNeg >= 0) {
+    alerts.push({ ...LV.crit, title: 'Stock CPP negatif', text: `Mulai ${dlab(cppNeg)}; akhir periode ${fmt(cppEnd)} t. Adjusted barging = CG + stock CPP → barging terkoreksi ${fmt(q.adj - q.bg)} t.` });
+    actions.push({ title: `${s}: turunkan barging`, text: `Kurangi barging ${s} minimal ${fmt(q.bg - q.adj)} t atau tambah coal getting, agar stock CPP tidak negatif mulai ${dlab(cppNeg)}.` });
+  }
+  const cppOver = d.cpp.filter((v) => S.cppCap > 0 && v > S.cppCap).length;
+  if (cppOver) {
+    const pk = Math.max(...d.cpp);
+    alerts.push({ ...LV.crit, title: 'Stock CPP melebihi kapasitas', text: `${cppOver} hari di atas kapasitas ${fmt(S.cppCap)} t; puncak ${fmt(pk)} t (${pct(pk, S.cppCap)}).` });
+    actions.push({ title: `${s}: percepat barging`, text: `Stock CPP ${s} di atas kapasitas ${fmt(S.cppCap)} t selama ${cppOver} hari (puncak ${pct(pk, S.cppCap)}). Prioritaskan barging ${s} sampai stock ≤ kapasitas.` });
+  }
+  if (cppEnd > 0 && cover < 5) {
+    const cv = cover.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+    alerts.push({ ...LV.warn, title: 'Cover stock CPP tipis', text: `Stock CPP akhir periode ${fmt(cppEnd)} t ≈ ${cv} hari barging ${MONL[lastSeg.m]}.` });
+    actions.push({ title: `${s}: jaga buffer CPP`, text: `Stock akhir periode hanya ±${cv} hari barging. Tahan sebagian barging ${MONL[lastSeg.m]} atau naikkan coal getting untuk menjaga buffer.` });
+  }
+  if (d.ptr) {
+    const romNeg = d.rom.findIndex((v) => v < 0);
+    if (romNeg >= 0) {
+      alerts.push({ ...LV.crit, title: 'Pit ROM negatif', text: `Mulai ${dlab(romNeg)}; akhir periode ${fmt(romEnd)} t. Coal getting (RTC ${fmt(q.cg)} t) melebihi PTR (${fmt(sum(d.ptr))} t).` });
+      actions.push({ title: `${s}: selaraskan CG dengan PTR`, text: `Pit ROM ${s} defisit ${fmt(romEnd)} t. Naikkan PTR ±${fmt(-romEnd / N)} t/hari, atau turunkan coal getting sebesar itu — lalu turunkan barging setara agar CPP tidak negatif.` });
+    } else {
+      const low = Math.min(...d.rom), lk = d.rom.indexOf(low);
+      const avgCg = q.cg / N;
+      if (low < avgCg) {
+        alerts.push({ ...LV.warn, title: 'Pit ROM hampir habis', text: `Terendah ${fmt(low)} t pada ${dlab(lk)} (< 1 hari coal getting). Coal getting bergantung penuh pada PTR harian.` });
+        actions.push({ title: `${s}: amankan PTR`, text: `Pit ROM ${s} turun ke ${fmt(low)} t pada ${dlab(lk)}. Pastikan PTR sesuai plan; kekurangan PTR langsung menurunkan coal getting ±${fmt(avgCg)} t/hari.` });
+      }
+    }
+    if (S.romCap > 0 && d.rom.some((v) => v > S.romCap)) alerts.push({ ...LV.crit, title: 'Pit ROM melebihi kapasitas', text: `Stock Pit ROM melewati kapasitas ${fmt(S.romCap)} t.` });
+  } else {
+    alerts.push({ ...LV.info, title: 'Skema PTC', text: `Coal getting ${s} langsung ke CPP (PTC); Pit ROM ${fmt(romEnd)} t.` });
+  }
+  if (!alerts.some((a) => a.tag === 'KRITIS')) alerts.push({ ...LV.ok, title: 'Tidak ada isu kritis', text: 'Stock CPP & Pit ROM dalam batas aman sepanjang periode plan.' });
+  const order = { KRITIS: 0, PERHATIAN: 1, INFO: 2, AMAN: 3 };
+  alerts.sort((a, b) => order[a.tag] - order[b.tag]);
+  return { s, S, d, q, full, cppEnd, romEnd, alerts, actions };
+}
+
+function lastBargeIdx(bg) { for (let i = bg.length - 1; i >= 0; i--) if (bg[i] > 0) return i; return bg.length - 1; }
+
+// Daftar isu untuk tabel Alert & Remarks (per site)
+const ST = { 'On Progress': { bg: '#FFF4E0', fg: '#8A5300' }, Done: { bg: '#E7F4EE', fg: '#0F5A43' }, Delay: { bg: '#FDECEA', fg: '#B42318' } };
+const DICC = { PQSC: '#1D5FA8', Operation: '#8A6D1E', Planning: '#6B2C91', License: '#0F7C7A', GMOCM: '#B35A0C' };
+function buildIssues(e) {
+  const { s, S, d, q } = e, out = [];
+  const add = (sev, activity, dic, remarks) => out.push({ site: s, sev, activity, dic, remarks, status: 'On Progress' });
+  const cppNeg = d.cpp.findIndex((v) => v < 0);
+  if (cppNeg >= 0) add('crit', `Stock CPP ${s} mulai minus ${dlab(cppNeg)} (terendah ${fmt(Math.min(...d.cpp))} t)`, 'PQSC', 'Perlu dilakukan sinkronisasi antara target coal dan supply barging');
+  const over = d.cpp.map((v, k) => ({ v, k })).filter((o) => S.cppCap > 0 && o.v > S.cppCap);
+  if (over.length) {
+    const pk = over.reduce((a, b) => (b.v > a.v ? b : a));
+    add('crit', `Stock CPP ${s} melebihi kapasitas ${fmt(S.cppCap)} t selama ${over.length} hari (${dlab(over[0].k)} – ${dlab(over[over.length - 1].k)}), puncak ${pct(pk.v, S.cppCap)}`, 'PQSC', 'Percepat barging sampai stock CPP ≤ kapasitas');
+  }
+  if (d.ptr) {
+    const romNeg = d.rom.findIndex((v) => v < 0);
+    if (romNeg >= 0) add('crit', `Stock Pit ROM ${s} mulai minus ${dlab(romNeg)} (akhir ${fmt(d.rom[N])} t) — coal getting/RTC melebihi PTR`, 'Operation', `Sinkronkan target coal getting dengan PTR (selisih ±${fmt(-d.rom[N] / N)} t/hari)`);
+    else {
+      const low = Math.min(...d.rom), lk = d.rom.indexOf(low);
+      if (low < q.cg / N) add('warn', `Stock Pit ROM ${s} hampir habis: ${fmt(low)} t pada ${dlab(lk)}`, 'Operation', 'Pastikan PTR harian sesuai plan agar coal getting tidak terhenti');
+    }
+    if (S.romCap > 0 && d.rom.some((v) => v > S.romCap)) add('crit', `Stock Pit ROM ${s} melebihi kapasitas ${fmt(S.romCap)} t`, 'Operation', 'Percepat RTC / hauling ke CPP');
+  }
+  if (S.cppSuaran) {
+    const sn = S.cppSuaran.findIndex((v) => v < 0);
+    if (sn >= 0) add('crit', `Stock Suaran mulai minus ${dlab(sn)} (terendah ${fmt(Math.min(...S.cppSuaran))} t) — barging dari Suaran melebihi hauling BinSua`, 'PQSC', 'Perlu dilakukan sinkronisasi antara hauling BinSua dan supply barging di Suaran');
+  }
+  if (q.cg < q.bg) add('warn', `Coal getting plan ${s} (${fmt(q.cg)} t) lebih kecil dari coal barging plan (${fmt(q.bg)} t)`, 'Planning', 'Review keseimbangan target coal getting dan barging pada Plan R3MMP');
+  const lb = lastBargeIdx(d.bg), cppL = d.cpp[lb + 1];
+  const lastSeg = SEGS[SEGS.length - 1];
+  const lastBg = d.bg.slice(lastSeg.a, lastSeg.b).filter((v) => v > 0);
+  const avg = lastBg.length ? sum(lastBg) / lastBg.length : 0;
+  if (cppL > 0 && avg > 0 && cppL / avg < 5) add('warn', `Stock CPP ${s} di hari terakhir barging (${dayLab(lb)}) hanya ±${(cppL / avg).toLocaleString('id-ID', { maximumFractionDigits: 1 })} hari barging`, 'Planning', 'Jaga buffer stock CPP: tahan sebagian barging atau naikkan coal getting');
+  return out;
+}
+
+function kpis(o) {
+  // Baris 1: CG, (Hauling BinSua), barging, shipment · Baris 2: Pit ROM, CPP (BMO & Suaran terpisah di tab BMO), floating stock · Baris 3: CG, adjusted barging, adjusted shipment
+  const cut = o.q.adj - o.q.bg;
+  const ytdTxt = (ytd, plan) => `YTD s.d. ${o.ytdAsOf}: ${fmt(ytd)} t · Plan R3MMP: ${fmt(plan)} t`;
+  const vessel = o.isAll ? o.floating : 0;
+  const card = (label, value, dot, color, sub, sub2, sub3) => ({ label, value: fmt(value), unit: 't', dot, color, sub, sub2: sub2 || '', sub3: sub3 || '', hasSub3: !!sub3, rate: '', hasRate: false });
+  const stockCard = (label, val, cap, init, dot) => card(label, val, dot, val < 0 || (cap > 0 && val > cap) ? RED : INK,
+    cap > 0 ? `${val < 0 ? 'Defisit' : pct(val, cap)} dari kapasitas ${fmt(cap)} t · awal (${o.ytdAsOf}) ${fmt(init)} t` : 'Tanpa kapasitas (skema PTC)', o.stockSub);
+  const rateTxt = (arr) => {
+    if (!arr || !arr.length) return '';
+    const rt = (xs) => { const w = xs.filter((v) => v > 0); return w.length ? sum(w) / w.length : 0; };
+    const avg = rt(arr);
+    const per = SEGS.map((g) => `${MON[g.m]} ${fmt(rt(arr.slice(g.a, g.b)))}`).join(' · ');
+    return `Rate Plan R3MMP: ${fmt(avg)} t/hari (${per})`;
+  };
+  const withRate = (c, arr) => { if (o.rates && arr) { c.rate = rateTxt(arr); c.hasRate = !!c.rate; } return c; };
+  const cgCard = (sub2) => card('Coal getting 2026', o.full.cg, '#1D5FA8', INK, ytdTxt(o.full.cg - o.q.cg, o.q.cg), sub2);
+  const r1 = [withRate(cgCard(''), o.rates && o.rates.cg)];
+  if (o.bmo && o.bmo.haul) r1.push(withRate(card('Coal hauling BinSua 2026', o.bmo.haulYtd + sum(o.bmo.haul), '#0F7C7A', INK, ytdTxt(o.bmo.haulYtd, sum(o.bmo.haul)),
+    o.bmo.haulBuma ? `BUMA ${fmt(o.bmo.haulBumaYtd + sum(o.bmo.haulBuma))} t (YTD ${fmt(o.bmo.haulBumaYtd)} + Plan ${fmt(sum(o.bmo.haulBuma))})` : 'Hauling Binungan → Suaran',
+    o.bmo.haulMtl ? `MTL ${fmt(o.bmo.haulMtlYtd + sum(o.bmo.haulMtl))} t (YTD ${fmt(o.bmo.haulMtlYtd)} + Plan ${fmt(sum(o.bmo.haulMtl))})` : ''), o.bmo.haul));
+  r1.push(withRate(card('Coal barging 2026', o.full.bg, '#D9731A', INK, ytdTxt(o.full.bg - o.q.bg, o.q.bg)), o.rates && o.rates.bg));
+  if (o.isAll) r1.push(card('Coal shipment 2026', o.full.bg + vessel, '#3B4450', INK, o.isAll ? `Coal barging ${fmt(o.full.bg)} t + floating stock ${fmt(o.floating)} t` : `Coal barging ${o.site}; stock on barge (${fmt(o.floating)} t) tercatat di level All Site`));
+  const r2 = [stockCard(`Stock Pit ROM · ${o.stockLabel}`, o.rom, o.romCap, o.rom0, '#8A6D1E')];
+  if (o.bmo && o.bmo.cppBmo && o.bmo.cppSuaran) {
+    r2.push(stockCard(`Stock CPP BMO · ${o.stockLabel}`, o.bmo.cppBmo[o.bmo.k], o.bmo.capBmo, o.bmo.cppBmo[0], '#0F7C7A'));
+    r2.push(stockCard(`Stock Suaran · ${o.stockLabel}`, o.bmo.cppSuaran[o.bmo.k], o.bmo.capSuaran, o.bmo.cppSuaran[0], '#2F8F83'));
+  } else r2.push(stockCard(`Stock CPP · ${o.stockLabel}`, o.cpp, o.cppCap, o.cpp0, '#0F7C7A'));
+  if (FLOAT_STOCK) {
+    const fv = o.isAll ? FLOAT_STOCK.value : (FLOAT_STOCK.sites[o.site] || 0);
+    r2.push(card(`Floating stock · as of ${FLOAT_STOCK.asOf}`, fv, '#5B6470', INK,
+      o.isAll ? SITES.map((x) => `${x} ${fmt(FLOAT_STOCK.sites[x] || 0)}`).join(' · ') : `${fmt(fv)} t dari total All Site ${fmt(FLOAT_STOCK.value)} t`, 'Input manual'));
+  } else r2.push(card(`Floating stock · as of ${o.sobMonth}`, o.sob || 0, '#5B6470', INK, 'Stock on barge (sheet Plan)', 'Sudah dikurangkan dari stock CPP awal'));
+  const r3 = [
+    cgCard('Basis coal masuk CPP untuk perhitungan adjusted barging'),
+    card('Adjusted barging 2026', o.full.adj, '#6B2C91', cut < -0.5 ? RED : INK, `YTD s.d. ${o.ytdAsOf}: ${fmt(o.full.bg - o.q.bg)} t · Plan R3MMP: ${fmt(o.q.adj)} t`, cut < -0.5 ? `Terkoreksi ${fmt(cut)} t dari coal barging (CG + stock CPP < barging)` : 'Sama dengan coal barging — CG + stock CPP mencukupi'),
+    o.isAll ? card('Adjusted shipment 2026', o.full.adj + (FLOAT_STOCK ? FLOAT_STOCK.value : vessel), '#3B4450', cut < -0.5 ? RED : INK, `Adjusted barging ${fmt(o.full.adj)} t + floating stock ${FLOAT_STOCK ? FLOAT_STOCK.asOf : ''} ${fmt(FLOAT_STOCK ? FLOAT_STOCK.value : o.floating)} t`) : null
+  ].filter(Boolean);
+  const sp = (row) => row.map((c) => ({ ...c, span: 12 / row.length }));
+  return [
+    { title: 'Original Plan', sub: 'Aktual YTD + Plan R3MMP sesuai file', accent: '#1D5FA8', cards: sp(r1) },
+    { title: 'Stock Status', sub: `Posisi stock ${o.stockLabel} · floating stock as of ${FLOAT_STOCK ? FLOAT_STOCK.asOf : o.sobMonth}`, accent: '#0F7C7A', cards: sp(r2) },
+    { title: 'Adjusted Plan', sub: 'Barging dibatasi oleh coal getting + stock CPP yang tersedia', accent: '#6B2C91', cards: sp(r3) }
+  ];
+}
+
+// Tabel penjabaran produksi (kolom dinamis)
+// cols: {label, kind:'flow', d, ytd, m, redK(k)} | {label, kind:'stock', s, cap}
+function prodTable(cols, months) {
+  const rows = [];
+  const GREY = '#8A929C';
+  const fc = (v, red) => (v === null || v === undefined ? { v: '—', c: GREY } : { v: fmt(v), c: v < -0.5 || red ? RED : INK });
+  const sc = (v, cap) => (v === null || v === undefined ? { v: '—', c: GREY } : { v: fmt(v), c: v < -0.5 || (cap > 0 && v > cap) ? RED : INK });
+  const sty = { ytd: ['#EEF2F7', '700'], head: ['#17202A', '700'], total: ['#F4F3EF', '700'], grand: ['#E7F4EE', '800'], day: ['transparent', '400'] };
+  const push = (label, kind, cells) => rows.push({ label, bg: sty[kind][0], w: sty[kind][1], fg: kind === 'head' ? '#FFFFFF' : INK, cells: cells || cols.map(() => ({ v: '', c: '#FFF' })) });
+  // Aktual harian yang jatuh di bulan yang sudah ada di daftar bulanan digabung ke bulan itu; sisanya ditampilkan harian
+  const ymOf = (dt) => `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}`;
+  const mset = months || [];
+  const inMonth = ACT_DATES.map((dt) => mset.indexOf(ymOf(dt)));
+  const daily = ACT_DATES.map((dt, i) => i).filter((i) => inMonth[i] < 0);
+  if (mset.length) {
+    const asOfD = YTD_BASE;
+    push('Aktual 2026 · per bulan', 'head');
+    mset.forEach((ym, k) => {
+      const [y, m] = ym.split('-').map(Number);
+      const extra = ACT_DATES.map((dt, i) => i).filter((i) => inMonth[i] === k);
+      let lastDay = y === asOfD.getUTCFullYear() && m - 1 === asOfD.getUTCMonth() ? asOfD.getUTCDate() : null;
+      if (extra.length) lastDay = ACT_DATES[extra[extra.length - 1]].getUTCDate();
+      const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const label = lastDay && lastDay < dim ? `1–${lastDay} ${MON[m - 1]} ${y}` : `${MONL[m - 1]} ${y}`;
+      push(label, 'day', cols.map((c) => {
+        if (c.kind === 'flow') {
+          if (!c.m) return fc(null);
+          return fc((c.m[k] ?? 0) + extra.reduce((x, i) => x + ((c.a && c.a[i]) || 0), 0));
+        }
+        return sc(extra.length && c.as ? c.as[extra[extra.length - 1]] : null, c.cap);
+      }));
+    });
+  }
+  if (daily.length) {
+    const d0 = ACT_DATES[daily[0]], d1 = ACT_DATES[daily[daily.length - 1]];
+    const rng = d0.getUTCMonth() === d1.getUTCMonth() ? `${d0.getUTCDate()}–${d1.getUTCDate()} ${MON[d1.getUTCMonth()]}` : `${lab(d0)} – ${lab(d1)}`;
+    push(`Aktual harian · ${rng} ${d1.getUTCFullYear()}`, 'head');
+    daily.forEach((i) => { const dt = ACT_DATES[i]; push(`${lab(dt)} ${dt.getUTCFullYear()}`, 'day', cols.map((c) => (c.kind === 'flow' ? fc(c.a ? c.a[i] : null) : sc(c.as ? c.as[i] : null, c.cap)))); });
+  }
+  push(`Total aktual YTD s.d. ${dlab(0)} 2026`, 'ytd', cols.map((c) => (c.kind === 'flow' ? fc(c.ytd ?? null) : sc(c.s[0], c.cap))));
+  SEGS.forEach((g) => {
+    push(`Plan R3MMP · ${MONL[g.m]} ${g.y}`, 'head');
+    for (let i = g.a; i < g.b; i++) push(`${dayLab(i)} ${g.y}`, 'day', cols.map((c) => (c.kind === 'flow' ? fc(c.d ? c.d[i] : null, c.redK && c.redK(i + 1)) : sc(c.s[i + 1], c.cap))));
+    push(`Total ${g.label}`, 'total', cols.map((c) => (c.kind === 'flow' ? fc(c.d ? sum(c.d.slice(g.a, g.b)) : null, c.redK && c.redK(g.b)) : sc(c.s[g.b], c.cap))));
+  });
+  push('Total 2026 (YTD aktual + plan)', 'grand', cols.map((c) => (c.kind === 'flow' ? fc(c.d ? (c.ytd || 0) + sum(c.d) : null) : sc(c.s[N], c.cap))));
+  return { rows, head: cols.map((c) => ({ label: c.label })), grid: `240px repeat(${cols.length}, minmax(0, 1fr))` };
+}
+
+// Tabel penjabaran adjusted barging
+const ADJ_HEAD = ['Coal masuk CPP', 'Plan barging', 'Adjusted barging', 'Koreksi', 'Hari terpotong', 'Stock CPP akhir (plan)', 'Stock CPP akhir (adjusted)'];
+function adjCells(inflow, bg, adj, days, cppEnd, adjEnd) {
+  const n = (v, red) => ({ v: fmt(v), c: red ? RED : INK });
+  const cut = adj - bg;
+  return [n(inflow), n(bg), n(adj, cut < -0.5), n(cut, cut < -0.5), { v: String(days), c: days ? RED : INK }, n(cppEnd, cppEnd < -0.5), n(adjEnd, adjEnd < -0.5)];
+}
+function adjSite(d, label) {
+  const rows = [];
+  const cutDays = (a, b) => { let c = 0; for (let i = a; i < b; i++) if (d.adj[i] < d.bg[i] - 0.5) c++; return c; };
+  rows.push({ label: `Stock CPP awal (${dlab(0)})`, bg: '#EEF2F7', w: '700', cells: [{ v: fmt(d.cpp[0]), c: INK }].concat([1, 2, 3, 4, 5, 6].map(() => ({ v: '', c: INK }))) });
+  SEGS.forEach((g) => rows.push({ label: `${label ? label + ' · ' : ''}${g.label}`, bg: 'transparent', w: '400',
+    cells: adjCells(sum(d.inflow.slice(g.a, g.b)), sum(d.bg.slice(g.a, g.b)), sum(d.adj.slice(g.a, g.b)), cutDays(g.a, g.b), d.cpp[g.b], d.adjCpp[g.b]) }));
+  rows.push({ label: 'Total plan', bg: '#E7F4EE', w: '800', cells: adjCells(sum(d.inflow), sum(d.bg), sum(d.adj), cutDays(0, N), d.cpp[N], d.adjCpp[N]) });
+  return rows;
+}
+function adjAll(E) {
+  const rows = [];
+  const cd = (d, a, b) => { let c = 0; for (let i = a; i < b; i++) if (d.adj[i] < d.bg[i] - 0.5) c++; return c; };
+  const blank = () => ADJ_HEAD.map(() => ({ v: '', c: '#FFF' }));
+  const segCells = (d, g) => adjCells(sum(d.inflow.slice(g.a, g.b)), sum(d.bg.slice(g.a, g.b)), sum(d.adj.slice(g.a, g.b)), cd(d, g.a, g.b), d.cpp[g.b], d.adjCpp[g.b]);
+  SITES.forEach((s) => {
+    const d = E[s].d;
+    rows.push({ label: `${s} · per bulan`, bg: '#17202A', w: '700', fg: '#FFFFFF', cells: blank() });
+    rows.push({ label: `Stock CPP awal (${dlab(0)})`, bg: '#EEF2F7', w: '600', cells: [{ v: fmt(d.cpp[0]), c: INK }].concat(blank().slice(1)) });
+    SEGS.forEach((g) => rows.push({ label: g.label, bg: 'transparent', w: '400', cells: segCells(d, g) }));
+    rows.push({ label: `Total ${s}`, bg: '#F4F3EF', w: '700', cells: adjCells(sum(d.inflow), sum(d.bg), sum(d.adj), cd(d, 0, N), d.cpp[N], d.adjCpp[N]) });
+  });
+  const T = (f) => SITES.reduce((a, s) => a + f(E[s].d), 0);
+  rows.push({ label: 'All Site · per bulan', bg: '#17202A', w: '700', fg: '#FFFFFF', cells: blank() });
+  SEGS.forEach((g) => rows.push({ label: g.label, bg: 'transparent', w: '400',
+    cells: adjCells(T((d) => sum(d.inflow.slice(g.a, g.b))), T((d) => sum(d.bg.slice(g.a, g.b))), T((d) => sum(d.adj.slice(g.a, g.b))), T((d) => cd(d, g.a, g.b)), T((d) => d.cpp[g.b]), T((d) => d.adjCpp[g.b])) }));
+  rows.push({ label: 'Total All Site', bg: '#E7F4EE', w: '800', cells: adjCells(T((d) => sum(d.inflow)), T((d) => sum(d.bg)), T((d) => sum(d.adj)), T((d) => cd(d, 0, N)), T((d) => d.cpp[N]), T((d) => d.adjCpp[N])) });
+  return rows.map((r) => ({ fg: INK, ...r }));
+}
+
+const SITE_LABEL = { BMO: 'BMO 1&2' };
+// Ganti nama tampilan site (kunci data tetap 'BMO') di semua teks yang tampil
+function relabel(o) {
+  if (typeof o === 'string') return o.replace(/\bBMO\b(?![0-9]| 1&2)/g, SITE_LABEL.BMO);
+  if (Array.isArray(o)) return o.map(relabel);
+  if (o && typeof o === 'object' && Object.getPrototypeOf(o) === Object.prototype) { const r = {}; for (const k in o) r[k] = relabel(o[k]); return r; }
+  return o;
+}
+const DEFAULT_DATA = fromDoc(SYNCED);
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'ALL', data: null, status: '', statusOk: true, busy: false };
+    this.onRefresh = () => {
+      this.setState({ busy: true, status: 'Memuat versi dashboard terbaru…', statusOk: true });
+      setTimeout(() => {
+        try { window.parent.location.reload(); return; } catch (x) { /* lanjut */ }
+        try { window.location.reload(); } catch (x) { this.setState({ busy: false, status: 'Tidak bisa memuat ulang otomatis — tekan F5 / muat ulang halaman.', statusOk: false }); }
+      }, 150);
+    };
+    this.onFile = async (e) => {
+      const input = e && e.target, f = input && input.files && input.files[0];
+      if (!f) return;
+      if (!window.XLSX) { this.setState({ status: 'Pembaca Excel belum siap — coba lagi beberapa detik lagi.', statusOk: false }); return; }
+      this.setState({ busy: true, status: `Membaca ${f.name}…`, statusOk: true });
+      try {
+        const buf = await f.arrayBuffer();
+        const D = parseWorkbook(window.XLSX, new Uint8Array(buf), f.name, f.lastModified);
+        this.setState({ data: D, busy: false, status: `Data diperbarui dari ${f.name}`, statusOk: true });
+      } catch (err) {
+        this.setState({ busy: false, status: `Gagal membaca file: ${err && err.message ? err.message : err}`, statusOk: false });
+      }
+      try { input.value = ''; } catch (x) { /* ignore */ }
+    };
+  }
+  renderVals() {
+    const D = applyActual(this.state.data || DEFAULT_DATA, ACTUAL_UNTIL);
+    setContext(D);
+    const floating = Number(this.props.floatingStock ?? 132000) || 0;
+    const tab = this.state.tab || 'ALL';
+    const pick = (t) => () => this.setState({ tab: t });
+    const E = {}; SITES.forEach((s) => { E[s] = evaluate(D, s); E[s].lb = lastBargeIdx(E[s].d.bg); E[s].issues = buildIssues(E[s]); });
+    const tabs = ['ALL'].concat(SITES).map((t) => ({ label: t === 'ALL' ? 'All Site' : t, pick: pick(t), bg: t === tab ? '#17202A' : 'transparent', fg: t === tab ? '#FFFFFF' : '#3B4450' }));
+    const period = `${dayLab(0)} – ${dayLab(N - 1)} ${DATES[N - 1].getUTCFullYear()}`;
+    const periodShort = `${dayLab(0)}–${dayLab(N - 1)}`;
+    const asOf = dlab(0);
+    const siteOf = (txt) => { const u = String(txt || '').toUpperCase(); return SITES.filter((s) => (s === 'BMO' ? /BMO(?!3)/.test(u) : u.includes(s))); };
+    const manual = (D.remarks || []).map((r) => ({ site: r.site || '—', sev: 'manual', activity: r.activity, dic: r.dic || '—', status: r.status || '—', remarks: r.remarks, sites: siteOf(r.site) }));
+    const deco = (list) => list.map((x, i) => ({
+      ...x, no: String(i + 1), sevColor: x.sev === 'crit' ? RED : x.sev === 'manual' ? '#1D5FA8' : '#C77700',
+      dicColor: DICC[x.dic] || '#3B4450', stBg: (ST[x.status] || { bg: '#EEF0F3' }).bg, stFg: (ST[x.status] || { fg: '#3B4450' }).fg
+    }));
+    const opsFor = (siteFilter) => deco(manual.filter((m) => !siteFilter || m.sites.includes(siteFilter) || !m.sites.length));
+    const sobMonth = D.sobMonth ? (() => { const [y, m] = D.sobMonth.split('-').map(Number); return `${MON[m - 1]} ${y}`; })() : 'Agu';
+    const sobOf = (s) => (D.sob && D.sob[s]) || 0;
+    const actSum = (key, list) => (D.act ? D.actDates.map((_, i) => (list || SITES).reduce((x, s) => x + (((D.act[s] || {})[key] || [])[i] || 0), 0)) : null);
+    const add = (f) => Array.from({ length: f(SITES[0]).length }, (_, i) => SITES.reduce((a, s) => a + f(s)[i], 0));
+
+    let v;
+    if (tab === 'ALL') {
+      const cg = add((s) => E[s].d.cg), bg = add((s) => E[s].d.bg), adj = add((s) => E[s].d.adj);
+      const cpp = add((s) => E[s].d.cpp), rom = add((s) => E[s].d.rom);
+      const tot = (f) => SITES.reduce((a, s) => a + f(E[s]), 0);
+      const full = { cg: tot((e) => e.full.cg), bg: tot((e) => e.full.bg), adj: tot((e) => e.full.adj) };
+      const q = { cg: tot((e) => e.q.cg), bg: tot((e) => e.q.bg), adj: tot((e) => e.q.adj) };
+      const cppCap = tot((e) => e.S.cppCap), romCap = tot((e) => e.S.romCap);
+      const cppL = tot((e) => e.d.cpp[e.lb + 1]), romL = tot((e) => e.d.rom[e.lb + 1]);
+      const lbDates = [...new Set(SITES.map((s) => dayLab(E[s].lb)))];
+      const RS = SITES.filter((s) => E[s].d.ptr);
+      const sm = (f) => Array.from({ length: N }, (_, i) => RS.reduce((a, s) => a + f(s)[i], 0));
+      const PTC = SITES.filter((s) => !E[s].d.ptr);
+      const ai = [];
+      SITES.forEach((s) => E[s].issues.forEach((x) => ai.push(x)));
+      const ptrAll = RS.length ? sm((s) => E[s].d.ptr) : null;
+      const cgM = SITES.every((s) => E[s].S.cgM) ? D.months.map((_, k) => SITES.reduce((a, s) => a + (E[s].S.cgM[k] || 0), 0)) : null;
+      const bgM = SITES.every((s) => E[s].S.bgM) ? D.months.map((_, k) => SITES.reduce((a, s) => a + (E[s].S.bgM[k] || 0), 0)) : null;
+      const pt = prodTable([
+        { label: 'Coal getting', kind: 'flow', d: cg, ytd: tot((e) => e.S.ytdCg), m: cgM, redK: (k) => rom[k] < 0, a: actSum('cg') },
+        { label: 'Coal barging', kind: 'flow', d: bg, ytd: tot((e) => e.S.ytdBg), m: bgM, redK: (k) => cpp[k] < 0, a: actSum('bg') },
+        { label: 'Coal PTR', kind: 'flow', d: ptrAll, ytd: null, m: null, a: actSum('ptr', SITES.filter((s) => D.act && D.act[s].ptr && D.act[s].ptr.some((x) => x > 0))) },
+        { label: 'Stock CPP', kind: 'stock', s: cpp, cap: cppCap, as: actSum('cpp') },
+        { label: 'Stock Pit ROM', kind: 'stock', s: rom, cap: romCap, as: actSum('rom') }
+      ], D.months);
+      v = {
+        name: 'All Site', scope: 'LMO + BMO + SMO + GMO + BMO3 · total 2026 (aktual YTD + Plan R3MMP)',
+        kpis: kpis({ rates: { cg, bg }, full, q, ytdAsOf: asOf, period: periodShort, floating, isAll: true, cpp: cppL, cppCap, rom: romL, romCap, cpp0: cpp[0], rom0: rom[0],
+          sob: SITES.reduce((a, s) => a + sobOf(s), 0), sobMonth,
+          stockLabel: lbDates.length === 1 ? `hari terakhir barging (${lbDates[0]})` : 'hari terakhir barging',
+          stockSub: lbDates.length === 1 ? `Total stock semua site pada hari terakhir barging (${lbDates[0]} ${DATES[N - 1].getUTCFullYear()})` : 'Jumlah stock tiap site pada hari terakhir barging masing-masing: ' + SITES.map((s) => `${s} ${dayLab(E[s].lb)}`).join(', ') }),
+        mv: movement(cg, bg, adj),
+        pr: RS.length ? ptrRtc(ptrAll, sm((s) => E[s].d.cg), `Harian ${period} · total site skema PTR–RTC (${RS.join(' + ')})${PTC.length ? `; ${PTC.join(' & ')} memakai PTC` : ''}`, RS.reduce((a, s) => a + E[s].d.rom[0], 0), RS.reduce((a, s) => a + E[s].d.rom[N], 0)) : ptrRtc(null, cg, `Harian ${period} · semua site PTC`, 0, 0),
+        stocks: [stockChart('Stock CPP · All Site vs kapasitas', cpp, cppCap, '#0F7C7A'), stockChart('Stock Pit ROM · All Site vs kapasitas', rom, romCap, '#8A6D1E')],
+        stockGrid: 'repeat(2, minmax(0, 1fr))',
+        ops: opsFor(null), ai: deco(ai),
+        prod: pt.rows, prodHead: pt.head, prodGrid: pt.grid,
+        adjRows: adjAll(E),
+        prodNote: `All Site: Coal PTR = total site skema PTR–RTC (${RS.join(', ')}); Stock = total semua site (CPP BMO termasuk Suaran).`
+      };
+    } else {
+      const e = E[tab], S = e.S, d = e.d;
+      const isB = tab === 'BMO' && S.cppBmo && S.cppSuaran;
+      const A = (D.act && D.act[tab]) || {};
+      const cols = [{ label: 'Coal getting', kind: 'flow', d: d.cg, ytd: S.ytdCg, m: S.cgM, redK: (k) => d.ptr && d.rom[k] < 0, a: A.cg }];
+      if (isB && S.haul) {
+        cols.push({ label: 'Hauling BinSua', kind: 'flow', d: S.haul, ytd: S.haulYtd, m: null, a: A.haul });
+        if (S.haulBuma) cols.push({ label: 'Hauling BUMA', kind: 'flow', d: S.haulBuma, ytd: S.haulBumaYtd, m: null, a: A.haulBuma });
+        if (S.haulMtl) cols.push({ label: 'Hauling MTL', kind: 'flow', d: S.haulMtl, ytd: S.haulMtlYtd, m: null, a: A.haulMtl });
+      }
+      cols.push({ label: 'Coal barging', kind: 'flow', d: d.bg, ytd: S.ytdBg, m: S.bgM, redK: (k) => (isB ? S.cppSuaran[k] < 0 : d.cpp[k] < 0), a: A.bg });
+      cols.push({ label: 'Coal PTR', kind: 'flow', d: d.ptr, ytd: null, m: null, a: A.ptr && A.ptr.some((x) => x > 0) ? A.ptr : null });
+      if (isB) {
+        cols.push({ label: 'Stock CPP BMO', kind: 'stock', s: S.cppBmo, cap: S.capBmo, as: A.cppBmo });
+        cols.push({ label: 'Stock Suaran', kind: 'stock', s: S.cppSuaran, cap: S.capSuaran, as: A.cppSuaran });
+      } else cols.push({ label: 'Stock CPP', kind: 'stock', s: d.cpp, cap: S.cppCap, as: A.cpp });
+      cols.push({ label: 'Stock Pit ROM', kind: 'stock', s: d.rom, cap: S.romCap, as: A.rom });
+      const pt = prodTable(cols, D.months);
+      const stocks = isB
+        ? [stockChart('Stock CPP BMO vs kapasitas', S.cppBmo, S.capBmo, '#0F7C7A'), stockChart('Stock Suaran vs kapasitas', S.cppSuaran, S.capSuaran, '#2F8F83'), stockChart(`Stock Pit ROM · ${tab} vs kapasitas`, d.rom, S.romCap, '#8A6D1E')]
+        : [stockChart(`Stock CPP · ${tab} vs kapasitas`, d.cpp, S.cppCap, '#0F7C7A'), stockChart(`Stock Pit ROM · ${tab} vs kapasitas`, d.rom, S.romCap, '#8A6D1E')];
+      v = {
+        name: tab, scope: `${d.ptr ? 'Skema PTR–RTC' : 'Skema PTC'}${tab === 'BMO' ? ' · hauling BinSua ke Suaran' : ''} · total 2026 (aktual YTD + Plan R3MMP)`,
+        kpis: kpis({ rates: { cg: d.cg, bg: d.bg }, full: e.full, q: e.q, ytdAsOf: asOf, period: periodShort, floating, isAll: false, site: tab, cpp: d.cpp[e.lb + 1], cppCap: S.cppCap, rom: d.rom[e.lb + 1], romCap: S.romCap, cpp0: d.cpp[0], rom0: d.rom[0],
+          sob: sobOf(tab), sobMonth,
+          bmo: isB ? { haul: S.haul, haulYtd: S.haulYtd || 0, haulBuma: S.haulBuma, haulMtl: S.haulMtl, haulBumaYtd: S.haulBumaYtd || 0, haulMtlYtd: S.haulMtlYtd || 0, cppBmo: S.cppBmo, cppSuaran: S.cppSuaran, capBmo: S.capBmo, capSuaran: S.capSuaran, k: e.lb + 1 } : null,
+          stockLabel: `hari terakhir barging (${dayLab(e.lb)})`, stockSub: `Posisi stock pada hari terakhir barging ${tab}: ${dayLab(e.lb)} ${DATES[e.lb].getUTCFullYear()}` }),
+        mv: movement(d.cg, d.bg, d.adj),
+        pr: ptrRtc(d.ptr, d.cg, d.ptr ? `Harian ${period} · PTR = produksi pit ke Pit ROM, RTC = ROM ke CPP (= coal getting ${tab})` : `Harian ${period} · ${tab} memakai skema PTC`, d.rom[0], d.rom[N]),
+        stocks, stockGrid: `repeat(${stocks.length}, minmax(0, 1fr))`,
+        ops: opsFor(tab), ai: deco(e.issues),
+        prod: pt.rows, prodHead: pt.head, prodGrid: pt.grid,
+        adjRows: adjSite(d, '').map((r) => ({ fg: INK, ...r })),
+        prodNote: (d.ptr ? `Coal PTR = produksi pit ke Pit ROM ${tab}.` : `${tab} memakai skema PTC (tanpa PTR); Coal PTR ditampilkan “—”.`) + (isB ? ' Hauling BinSua = hauling Binungan → Suaran (BUMA + MTL). Coal barging merah saat stock Suaran minus. Adjusted barging BMO memakai gabungan stock CPP BMO + Suaran.' : '')
+      };
+    }
+    v.hasOps = v.ops.length > 0; v.noOps = !v.hasOps;
+    v.hasAi = v.ai.length > 0; v.noAi = !v.hasAi;
+    v.opsCount = `${v.ops.length} isu`;
+    v.aiCount = `${v.ai.length} isu · ${v.ai.filter((x) => x.sev === 'crit').length} kritis`;
+    v.adjHead = ADJ_HEAD.map((l) => ({ label: l }));
+
+    const siteRows = SITES.map((s) => {
+      const e = E[s], S = e.S;
+      const nCrit = e.alerts.filter((a) => a.tag === 'KRITIS').length, nWarn = e.alerts.filter((a) => a.tag === 'PERHATIAN').length;
+      const st = nCrit ? { status: `${nCrit} kritis`, stBg: '#FDECEA', stFg: RED } : nWarn ? { status: `${nWarn} perhatian`, stBg: '#FFF4E0', stFg: '#9A5B00' } : { status: 'Aman', stBg: '#E7F4EE', stFg: '#0F7C5A' };
+      const cL = e.d.cpp[e.lb + 1], rL = e.d.rom[e.lb + 1];
+      const cppBad = cL < 0 || cL > S.cppCap, romBad = rL < 0 || (S.romCap > 0 && rL > S.romCap);
+      return {
+        site: s, pick: pick(s), cg: fmt(e.full.cg), bg: fmt(e.full.bg), adj: fmt(e.full.adj), adjColor: e.q.adj < e.q.bg - 0.5 ? RED : INK,
+        cpp: fmt(cL), cppColor: cppBad ? RED : INK, cppU: pct(cL, S.cppCap), cppUColor: cppBad ? RED : '#5B6470',
+        rom: fmt(rL), romColor: romBad ? RED : INK, romU: S.romCap ? pct(rL, S.romCap) : '—', romUColor: romBad ? RED : '#5B6470',
+        ...st
+      };
+    });
+
+    const allCg = Array.from({ length: N }, (_, i) => SITES.reduce((a, s) => a + E[s].d.cg[i] + E[s].d.bg[i], 0));
+    const offDays = allCg.map((x, i) => (x === 0 ? dayLab(i) : null)).filter(Boolean);
+    const sob = D.sob ? SITES.filter((s) => D.sob[s]).map((s) => `${s} ${fmt(D.sob[s])} t`).join(', ') : '';
+
+    return relabel({
+      tabs, v, isAll: tab === 'ALL', isSite: tab !== 'ALL', siteRows,
+      updated: D.updated, fileName: D.file, asOf, period, endLab: `${dayLab(N - 1)} ${DATES[N - 1].getUTCFullYear()}`,
+      floatingTxt: fmt(floating),
+      offText: offDays.length ? `${offDays.join(', ')}: tidak ada coal getting & barging (plan)` : '',
+      sobText: sob ? `Stock CPP awal (${asOf}) sudah dikurangi stock on barge (${sob}).` : '',
+      status: this.state.status, hasStatus: !!this.state.status, statusColor: this.state.statusOk ? '#0F5A43' : RED,
+      refreshLabel: this.state.busy ? 'Memuat…' : 'Refresh data', onFile: this.onFile, onRefresh: this.onRefresh,
+      syncedAt: this.state.data ? 'dimuat manual dari file' : `sinkron otomatis ${SYNCED.syncedAt}`,
+      isLive: !!this.state.data
+    });
+  }
+}
+</script>
+</body>
+</html>

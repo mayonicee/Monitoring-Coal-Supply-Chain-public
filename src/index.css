@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Token warna = hex persis dari design/Main.dc.html. Hanya light mode, sama seperti artifact desain. */
+:root {
+  color-scheme: light;
+  --bg: #f4f3ef;
+  --card: #ffffff;
+  --ink: #17202a;
+  --text2: #3b4450;
+  --muted: #5b6470;
+  --grey: #8a929c;
+  --border: #e3e1da;
+  --divider: #eeece6;
+  --grid: #eceae4;
+  --nav: #e9e7e0;
+  --input-border: #c9ced6;
+  --link: #1d5fa8;
+  --link-hover: #123f72;
+  --head-bg: #17202a;
+  --head-fg: #ffffff;
+  --row-ytd: #eef2f7;
+  --row-total: #f4f3ef;
+  --row-grand: #e7f4ee;
+  --green: #0f7c5a;
+  --green-bg: #e7f4ee;
+  --green-fg: #0f5a43;
+  --red: #b42318;
+  --red-bg: #fdecea;
+  --red-fill: #e5483a;
+  --red-legend: #f4b9b2;
+  --warn-fg: #9a5b00;
+  --warn-bg: #fff4e0;
+  --progress-fg: #8a5300;
+  --amber: #c77700;
+  --info-bg: #eaf1fa;
+  --neutral-bg: #eef0f3;
+  --blue: #1d5fa8;
+  --teal: #0f7c7a;
+  --teal2: #2f8f83;
+  --orange: #d9731a;
+  --brown: #8a6d1e;
+  --purple: #6b2c91;
+  --slate: #3b4450;
+  --burnt: #b35a0c;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--ink);
+}
+a {
+  color: var(--link);
+}
+a:hover {
+  color: var(--link-hover);
+}
+button {
+  font-family: inherit;
+}
+
+/* ---- Layout desain (nilai persis dari Main.dc.html) ---- */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 40px clamp(20px, 3.4vw, 64px) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background: var(--bg);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.font-display {
+  font-family: Archivo, 'IBM Plex Sans', system-ui, sans-serif;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.head-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+.kpi-card {
+  grid-column: span var(--span);
+}
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 24px;
+}
+.nav {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--nav);
+  border-radius: 12px;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+.nav button {
+  flex-shrink: 0;
+}
+.pill-input {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.pill-input input[type='date'] {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  padding: 0;
+}
+.scroll-x {
+  overflow-x: auto;
+}
+
+@media (max-width: 1100px) {
+  .kpi-card {
+    grid-column: span var(--span-md);
+  }
+  .stock-grid {
+    grid-template-columns: repeat(var(--cols-md), minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .head-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .head-meta {
+    align-items: flex-start;
+  }
+  .stock-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .page {
+    padding-top: 24px;
+  }
+  .kpi-card {
+    grid-column: span 12;
+  }
+  .card {
+    padding: 18px 16px;
+  }
+  .page h1 {
+    font-size: 28px !important;
+  }
+}

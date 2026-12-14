@@ -1,0 +1,12 @@
+{
+  // Root folder tampil ringkas: file konfigurasi digulung di bawah file induknya (klik ▸ untuk membuka).
+  // File-file ini TETAP di root (Vite, Vercel, npm, TypeScript mencarinya di sana); yang berubah hanya tampilan Explorer.
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json",
+    "vite.config.ts": "index.html, tsconfig*.json, tailwind.config.js, postcss.config.js, vercel.json",
+    ".env": ".env.*",
+    "README.md": "CHANGELOG_FIXES.md"
+  }
+}

@@ -1,0 +1,64 @@
+📊 *Monitoring Coal Supply Chain 2026 – All Site (As of 22 Nov 2026)*
+🗓️ _Aktual s.d. 21 Nov · Plan R3MMP 22 Nov–31 Des_
+
+📌 *BAGIAN 1 · OUTLOOK PRODUKSI 2026*
+⛏️ *1. Outlook Coal Getting 2026*
+▪️ LMO: 6,40 Mt
+▪️ BMO 1&2: 13,01 Mt
+▪️ BMO3: 0,98 Mt
+▪️ SMO: 4,24 Mt
+▪️ GMO: 7,79 Mt
+*Total: 32,42 Mt* _(YTD 28,90 Mt + plan 3,52 Mt)_
+
+🚢 *2. Outlook Coal Shipment/Barging 2026* _(adjusted)_
+▪️ LMO: barging 6,29 · shipment 6,31 Mt
+▪️ BMO 1&2: barging 13,06 · shipment 13,16 Mt
+▪️ BMO3: barging 1,00 · shipment 1,01 Mt _(−9 kton)_
+▪️ SMO: barging 4,18 · shipment 4,25 Mt
+▪️ GMO: barging 7,83 · shipment 7,88 Mt _(−25 kton)_
+*Total: barging 32,35 · shipment 32,60 Mt* _(−34 kton)_
+_Shipment = barging + floating stock (0,25 Mt)_
+
+📦 *BAGIAN 2 · OUTLOOK STOCK*
+🏭 *1. Outlook Stockpile CPP (Hari Akhir Barging)*
+▪️ LMO: 302 kton · 63% kap. (29 Des)
+▪️ BMO 1&2: 209 kton · 51% kap. (29 Des)
+   ↳ CPP BMO 192 kton · 213% 🔺 · Suaran 18 kton · 5%
+▪️ BMO3: *−9 kton* 🔻 (27 Des)
+▪️ SMO: 83 kton · 21% kap. (27 Des)
+▪️ GMO: *−25 kton* 🔻 (29 Des)
+*Total: opening 804 kton (22 Nov) → closing 559 kton* · 36% kap.
+
+⛰️ *2. Outlook Pit ROM (Hari Akhir Barging)*
+▪️ LMO: 45 kton · 14% kap. (29 Des)
+▪️ BMO 1&2: 195 kton · 8% kap. (29 Des)
+▪️ BMO3: tanpa Pit ROM
+▪️ SMO: *51 kton · 136% kap.* 🔺 (27 Des)
+▪️ GMO: 40 kton · 39% kap. (tetap)
+*Total: opening 624 kton (22 Nov) → closing 332 kton* · 12% kap.
+
+⚠️ *BAGIAN 3 · ISSUE*
+📈 *Kenaikan CG harian untuk kejar plan Nov* (sisa 9 hari)
+▪️ BMO 1&2: 47,0 → *62,1 kton/hari* (+15,1) · tertinggal 136 kton
+▪️ BMO3: 1,57 → *2,47 kton/hari* (+0,90) · tertinggal 8 kton
+▪️ GMO: 23,4 → *29,4 kton/hari* (+6,0) · tertinggal 54 kton
+▪️ LMO & SMO on track (+7 & +23 kton di atas plan)
+*Total: 96,5 → 115,1 kton/hari (+18,6)*
+🔻 *Stock negatif*
+▪️ CPP BMO3 mulai *23 Des* (−9 kton) & CPP GMO mulai *25 Des* (−25 kton) → barging Des terkoreksi −34 kton
+⬇️ *Stock perlu diturunkan*
+▪️ CPP BMO > kapasitas mulai *6 Des* → naikkan hauling BinSua 41,4 → ≥ 46 kton/hari
+▪️ Pit ROM SMO > kapasitas mulai *25 Des* → atur PTR/RTC 25–26 Des
+⬆️ *Stock perlu dinaikkan*
+▪️ Suaran turun ke 18 kton (29 Des) · CPP SMO turun ke 83 kton (±3,7 hari barging)
+
+📋 *BAGIAN 4 · CRITICAL ACTIVITY (CLICKUP)*
+_⛔ overdue · ⏳ in progress · 🗓️ to do_
+⛔ Release PAK RKT 8.5 (izin PPKH) · BMO 1&2 · License · due [tgl]
+⏳ Maintenance ATR operator SDT · BMO 1&2 · MTL · due [tgl]
+⏳ Release Amdal GMO · GMO · License · due [tgl]
+🗓️ Naikkan hauling BinSua ≥ 46 kton/hari · BMO 1&2 · Operation · due [tgl]
+🗓️ Revisi plan barging Des GMO & BMO3 · PQSC · due [tgl]
+
+🔗 Dashboard: [link]
+📁 _Sumber: Simulasi supply chain harian 2026.xlsx · sync 22 Nov 20:15 WITA_
